@@ -7,13 +7,13 @@
   <meta name="description" content="Kebijakan privasi, ketentuan penggunaan, dan penafian Jabrik Sains — alat bantu mengajar IPAS gratis untuk guru di Indonesia. Aplikasi bekerja sepenuhnya luring dan tidak mengumpulkan data pribadi apa pun." data-en="Privacy policy, terms of use and disclaimer for Jabrik Sains — a free science (IPAS) teaching aid for teachers in Indonesia. The app works fully offline and collects no personal data at all." />
   <script src="../lang.js"></script>
   <link rel="stylesheet" href="../site.css">
-  <meta name="theme-color" content="#FBF8F1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#13112A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FBF8F1" media="not all">
+  <meta name="theme-color" content="#1C1638" media="all">
   <style>
     /* Jabrik Sains keeps its warm paper look in light mode; dark mode uses the shared dark tokens. */
-    @media (prefers-color-scheme:light) { :root { --bg: #FBF8F1; --text: #1C2B22; --muted: #5A6B61; --line: #E7E2D6; } }
+    @media not all { :root { --bg: #FBF8F1; --text: #1C2B22; --muted: #5A6B61; --line: #E7E2D6; } }
     :root { --green-soft: #E3F5E9; }
-    @media (prefers-color-scheme:dark) { :root { --green-soft: #173326; } }
+    @media all { :root { --green-soft: #173326; } }
     body { -webkit-text-size-adjust: 100%; }
     .wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
     .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 700; padding: 4px 0 12px; }

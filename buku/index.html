@@ -10,13 +10,13 @@
 <meta property="og:image" content="https://www.ayomath.com/buku/tamu-di-aikbatu/cover.jpg">
 <script src="../lang.js"></script>
 <link rel="stylesheet" href="../site.css">
-<meta name="theme-color" content="#F7F8FC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#13112A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F8FC" media="not all">
+<meta name="theme-color" content="#1C1638" media="all">
 <style>
   /* Page-only tokens (site.css has the rest): the trilogy "Buku n" label, the
      selected tab/dot accent and the "in preparation" badge, lifted for dark. */
   :root{--gold-dark:#9A6B12;--pick:var(--night2);--soon-bg:#EFEDFB;--soon-fg:#6C5CE7}
-  @media (prefers-color-scheme:dark){
+  @media all{
     :root{--gold-dark:#E9B949;--pick:#E9B949;--soon-bg:#2A2548;--soon-fg:#B7AEFF}
   }
   .wrap{max-width:960px;margin:0 auto;padding:0 20px}
@@ -43,7 +43,7 @@
   /* One block per series: header with the series colour bar, its own tabs, shelf and dots */
   .series{--sc:#9A6B12;margin:22px 0 34px;scroll-margin-top:12px}
   .series.pari{--sc:#12475A}
-  @media (prefers-color-scheme:dark){.series{--sc:#E9B949}.series.pari{--sc:#5FC9C7}}
+  @media all{.series{--sc:#E9B949}.series.pari{--sc:#5FC9C7}}
   .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 16px;flex-wrap:wrap;border-left:6px solid var(--sc);padding:2px 0 2px 14px;margin:0 0 12px}
   .shead h2{font-size:26px;font-weight:900;margin:0;line-height:1.2}
   .shead p{color:var(--muted);margin:2px 0 0;font-size:15px}

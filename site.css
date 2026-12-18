@@ -2,7 +2,7 @@
    (ayomath/index.html). Page-specific rules stay inline in each page.
    Every colour is a token, so the dark scheme only swaps tokens and the
    few fixed surfaces; it follows the system setting (no toggle). */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
   /* Same palette as the AyoMath app (lib/theme.dart): a sunny sky by day,
      a purple night sky in the dark scheme. */
   --teal:#0B9A93;--violet:#7C45DE;--green:#22A866;--green-dark:#1B7A42;--coral:#EE4F5E;
@@ -15,7 +15,10 @@
     url(img/sky/cloud.svg) right 4% top 46%/190px no-repeat,
     url(img/sky/cloud.svg) left -40px bottom 12%/220px no-repeat,
     url(img/sky/rainbow.svg) left -140px top 34%/min(620px,120vw) no-repeat}
-@media (prefers-color-scheme:dark){
+/* Dark only (Eric, 2026-12-18): the dark tokens always apply. To bring the
+   light scheme back, turn every `@media all` that swaps tokens back into
+   `@media (prefers-color-scheme:dark)` and `not all` into `(prefers-color-scheme:light)`. */
+@media all{
   :root{--bg:#1C1638;--surface:#2A2150;--surface2:#372C66;--text:#F1ECFF;--muted:#B4A8D2;
     --teal:#19ADA5;--violet:#8A5CE6;--gold:#F0BE4D;
     --line:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.35);--nav-bg:rgba(28,22,56,.9);
