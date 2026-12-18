@@ -113,7 +113,7 @@
   .arena{background:radial-gradient(120% 140% at 85% 0%,#2B3F7A 0%,var(--night2) 40%,var(--night) 100%);color:#EEF1FA;
          border-radius:24px;padding:18px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center;
          box-shadow:0 6px 24px rgba(14,23,48,.25);margin-top:14px}
-  .arena .win{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0A1633;
+  .arena .win{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#161029;
               box-shadow:0 0 0 1px rgba(255,255,255,.12)}
   .arena .win iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none}
   .arena .win .badge{position:absolute;left:10px;top:10px;z-index:1;background:#B8324A;color:#fff;font-size:11px;font-weight:900;
@@ -129,7 +129,7 @@
   .arena .masuk label{display:block;font-size:13px;color:#D6DDF0;margin-bottom:8px}
   .arena .masuk .row{display:flex;gap:8px}
   .arena .masuk input{flex:1;min-width:0;font:inherit;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;
-                      border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#0A1633;color:#fff}
+                      border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#161029;color:#fff}
   .arena .masuk button{font:inherit;font-weight:800;padding:9px 16px;border-radius:10px;border:0;background:var(--gold);color:#1d1603;cursor:pointer}
   /* Label CONTOH/LANGSUNG di langit arena, tidak menutupi judul event. */
   .arena .win .badge{top:19%;left:3%}
@@ -197,8 +197,8 @@
       <span class="badge demo" id="arena-badge"><span lang="id">CONTOH</span><span lang="en">PREVIEW</span></span>
     </a>
     <div>
-      <p class="kicker" lang="id">🏆 Lomba AyoMath · sekolah &amp; komunitas · Kelas 1–6</p>
-      <p class="kicker" lang="en">🏆 AyoMath Competition · schools &amp; communities · Grades 1–6</p>
+      <p class="kicker" lang="id"><img class="e" src="img/art/piala.webp" alt="" width="96" height="96"> Lomba AyoMath · sekolah &amp; komunitas · Kelas 1–6</p>
+      <p class="kicker" lang="en"><img class="e" src="img/art/piala.webp" alt="" width="96" height="96"> AyoMath Competition · schools &amp; communities · Grades 1–6</p>
       <h2 lang="id" id="arena-h-id">Tonton balapan roketnya</h2>
       <h2 lang="en" id="arena-h-en">Watch the rocket race</h2>
       <p lang="id">Lomba dan latihan matematika online. Setiap peserta satu roket: makin banyak
@@ -212,17 +212,17 @@
       <!-- Peserta sesi resmi: kode sesi dari kartu → game, yang menanyakan nomor + PIN.
            Sama dengan kotak "Masuk lomba" di lomba/; hanya tampil bila ada sesi resmi. -->
       <form class="masuk" id="masuk-form" hidden>
-        <label for="masuk-kode"><span lang="id">🎫 Peserta lomba? Masukkan kode sesi dari kartu peserta — nomor &amp; PIN ditanya di layar berikutnya.</span><span lang="en">🎫 Competing? Enter the session code from your participant card — number &amp; PIN come on the next screen.</span></label>
+        <label for="masuk-kode"><span lang="id"><img class="e" src="img/art/tiket.webp" alt="" width="96" height="96"> Peserta lomba? Masukkan kode sesi dari kartu peserta — nomor &amp; PIN ditanya di layar berikutnya.</span><span lang="en"><img class="e" src="img/art/tiket.webp" alt="" width="96" height="96"> Competing? Enter the session code from your participant card — number &amp; PIN come on the next screen.</span></label>
         <div class="row">
           <input id="masuk-kode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KODE SESI" aria-label="Kode sesi">
           <button type="submit"><span lang="id">Masuk</span><span lang="en">Enter</span></button>
         </div>
       </form>
       <div class="btns">
-        <a class="btn gold" id="arena-go" href="lomba/latihan/arena.html"><span lang="id">🚀 Buka Arena</span><span lang="en">🚀 Open the Arena</span></a>
-        <a class="btn teal" id="latihan-go" href="https://app.skeddo.com/g/b8c44237-39f6-4493-aa6e-f16c536846ac/ayomath" target="_blank" rel="noopener"><span lang="id">🧮 Yuk Latihan</span><span lang="en">🧮 Try the Practice</span></a>
-        <a class="btn line" href="lomba/"><span lang="id">🏆 Jadwal Lomba</span><span lang="en">🏆 Schedule</span></a>
-        <a class="btn line" href="lomba/riwayat/"><span lang="id">🏅 Riwayat</span><span lang="en">🏅 History</span></a>
+        <a class="btn gold" id="arena-go" href="lomba/latihan/arena.html"><span lang="id"><img class="e" src="img/art/roket.webp" alt="" width="96" height="96"> Buka Arena</span><span lang="en"><img class="e" src="img/art/roket.webp" alt="" width="96" height="96"> Open the Arena</span></a>
+        <a class="btn teal" id="latihan-go" href="https://app.skeddo.com/g/b8c44237-39f6-4493-aa6e-f16c536846ac/ayomath" target="_blank" rel="noopener"><span lang="id"><img class="e" src="img/art/sempoa.webp" alt="" width="96" height="96"> Yuk Latihan</span><span lang="en"><img class="e" src="img/art/sempoa.webp" alt="" width="96" height="96"> Try the Practice</span></a>
+        <a class="btn line" href="lomba/"><span lang="id"><img class="e" src="img/art/piala.webp" alt="" width="96" height="96"> Jadwal Lomba</span><span lang="en"><img class="e" src="img/art/piala.webp" alt="" width="96" height="96"> Schedule</span></a>
+        <a class="btn line" href="lomba/riwayat/"><span lang="id"><img class="e" src="img/art/medali.webp" alt="" width="96" height="96"> Riwayat</span><span lang="en"><img class="e" src="img/art/medali.webp" alt="" width="96" height="96"> History</span></a>
       </div>
     </div>
   </section>
@@ -246,8 +246,8 @@
          Mataram. Then something calls from the far side of the Moon — in Jabrik's own voice.
          Real science in every chapter. (In Indonesian.)</p>
       <div class="btns">
-        <a class="btn gold" href="buku/tamu-di-bulan/baca.html"><span lang="id">📖 Baca 3 Bab Pertama</span><span lang="en">📖 Read the First 3 Chapters</span></a>
-        <a class="btn line" href="buku/#buku-lengkap"><span lang="id">📖 Dapatkan Buku Lengkap</span><span lang="en">📖 Get the Full Book</span></a>
+        <a class="btn gold" href="buku/tamu-di-bulan/baca.html"><span lang="id"><img class="e" src="img/art/buku-buka.webp" alt="" width="96" height="96"> Baca 3 Bab Pertama</span><span lang="en"><img class="e" src="img/art/buku-buka.webp" alt="" width="96" height="96"> Read the First 3 Chapters</span></a>
+        <a class="btn line" href="buku/#buku-lengkap"><span lang="id"><img class="e" src="img/art/buku-buka.webp" alt="" width="96" height="96"> Dapatkan Buku Lengkap</span><span lang="en"><img class="e" src="img/art/buku-buka.webp" alt="" width="96" height="96"> Get the Full Book</span></a>
       </div>
       <div class="strip">
         <a class="mini" href="buku/tamu-di-aikbatu/baca.html"><img src="buku/tamu-di-aikbatu/cover-480.webp" width="34" height="52" alt="" loading="lazy"><span><span class="l"><small lang="id">Buku 1</small><small lang="en">Book 1</small></span><span class="l"><b>Tamu di Aikbatu</b></span><span class="l"><em lang="id">Baca gratis →</em><em lang="en">Free to read →</em></span></span></a>
@@ -273,8 +273,8 @@
          the sea starts to boom. Set in Wakatobi, with real ocean science in every chapter.
          (In Indonesian.)</p>
       <div class="btns">
-        <a class="btn gold" href="buku/satu-napas/baca.html"><span lang="id">📖 Baca 3 Bab Pertama</span><span lang="en">📖 Read the First 3 Chapters</span></a>
-        <a class="btn line" href="buku/#buku-lengkap"><span lang="id">📖 Dapatkan Buku Lengkap</span><span lang="en">📖 Get the Full Book</span></a>
+        <a class="btn gold" href="buku/satu-napas/baca.html"><span lang="id"><img class="e" src="img/art/buku-buka.webp" alt="" width="96" height="96"> Baca 3 Bab Pertama</span><span lang="en"><img class="e" src="img/art/buku-buka.webp" alt="" width="96" height="96"> Read the First 3 Chapters</span></a>
+        <a class="btn line" href="buku/#buku-lengkap"><span lang="id"><img class="e" src="img/art/buku-buka.webp" alt="" width="96" height="96"> Dapatkan Buku Lengkap</span><span lang="en"><img class="e" src="img/art/buku-buka.webp" alt="" width="96" height="96"> Get the Full Book</span></a>
       </div>
       <div class="strip">
         <span class="mini soon"><span class="ph">2</span><span><span class="l"><small lang="id">Buku 2</small><small lang="en">Book 2</small></span><span class="l"><b lang="id">Judul menyusul</b><b lang="en">Title to come</b></span></span></span>
@@ -292,7 +292,7 @@
   <h2 class="sectitle" id="aplikasi"><span lang="id">Aplikasi kami</span><span lang="en">Our apps</span></h2>
   <div class="grid">
     <div class="app">
-      <div class="logo">🐱</div>
+      <div class="logo"><img class="e" src="img/art/oren.webp" alt="" width="96" height="96"></div>
       <h3>AyoMath</h3>
       <p class="who" lang="id">Untuk anak · Kelas 1–6</p>
       <p class="who" lang="en">For children · Grades 1–6</p>
@@ -312,13 +312,13 @@
       <div class="btns">
         <a class="playbadge" href="https://play.google.com/store/apps/details?id=com.rickola.ayomath"><img lang="id" src="img/google-play-badge-id.png" alt="Dapatkan di Google Play" width="646" height="250"><img lang="en" src="img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
         <a class="appbadge" href="https://apps.apple.com/id/app/ayomath/id6833522313"><img lang="id" src="img/app-store-badge-id.svg" alt="Download di App Store" width="120" height="40"><img lang="en" src="img/app-store-badge-en.svg" alt="Download on the App Store" width="120" height="40"></a>
-        <a class="btn violet" href="https://play.ayomath.com"><span lang="id">🎮 Main di Browser</span><span lang="en">🎮 Play in Browser</span></a>
+        <a class="btn violet" href="https://play.ayomath.com"><span lang="id"><img class="e" src="img/art/gamepad.webp" alt="" width="96" height="96"> Main di Browser</span><span lang="en"><img class="e" src="img/art/gamepad.webp" alt="" width="96" height="96"> Play in Browser</span></a>
         <a class="btn ghost" href="ayomath/"><span lang="id">Selengkapnya</span><span lang="en">Learn more</span></a>
       </div>
     </div>
 
     <div class="app">
-      <div class="logo">🌿</div>
+      <div class="logo"><img class="e" src="img/art/daun.webp" alt="" width="96" height="96"></div>
       <h3>Jabrik Sains</h3>
       <p class="who" lang="id">Untuk guru · IPAS SD Kelas 1–6</p>
       <p class="who" lang="en">For teachers · Primary science (IPAS) · Grades 1–6</p>
@@ -338,7 +338,7 @@
       </a>
       <div class="btns">
         <a class="playbadge" href="https://play.google.com/store/apps/details?id=com.rickola.jabrik_sains"><img lang="id" src="img/google-play-badge-id.png" alt="Dapatkan di Google Play" width="646" height="250"><img lang="en" src="img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
-        <a class="btn green" href="jabrik-sains/app/"><span lang="id">🌐 Coba di Browser</span><span lang="en">🌐 Try in Browser</span></a>
+        <a class="btn green" href="jabrik-sains/app/"><span lang="id"><img class="e" src="img/art/bumi.webp" alt="" width="96" height="96"> Coba di Browser</span><span lang="en"><img class="e" src="img/art/bumi.webp" alt="" width="96" height="96"> Try in Browser</span></a>
         <a class="btn ghost-green" href="jabrik-sains/"><span lang="id">Selengkapnya</span><span lang="en">Learn more</span></a>
       </div>
     </div>
@@ -351,7 +351,7 @@
   <p class="lead" lang="en">For <b>parents and teachers</b>: join our groups on <b>Skeddo</b> for schedules, the full books, and discussion. Joining is currently at no cost.</p>
   <div class="grid3">
     <div class="app">
-      <div class="logo">📚</div>
+      <div class="logo"><img class="e" src="img/art/buku.webp" alt="" width="96" height="96"></div>
       <h3 lang="id">Klub Buku Eramuse House</h3>
       <h3 lang="en">Eramuse House Book Club</h3>
       <p class="who" lang="id">Untuk orang tua &amp; guru</p>
@@ -364,7 +364,7 @@
     </div>
 
     <div class="app">
-      <div class="logo">🧮</div>
+      <div class="logo"><img class="e" src="img/art/sempoa.webp" alt="" width="96" height="96"></div>
       <h3 lang="id">Grup Lomba AyoMath</h3>
       <h3 lang="en">AyoMath Competition Group</h3>
       <p class="who" lang="id">Untuk guru, sekolah &amp; orang tua</p>
@@ -379,7 +379,7 @@
     <!-- Grup guru Jabrik Sains (publik sejak 2026-11-07; tautan sama dengan
          lib/core/links.dart di repo petualangan_sains). -->
     <div class="app">
-      <div class="logo">🔬</div>
+      <div class="logo"><img class="e" src="img/art/mikroskop.webp" alt="" width="96" height="96"></div>
       <h3 lang="id">Komunitas Guru IPAS SD</h3>
       <h3 lang="en">Primary Science (IPAS) Teachers</h3>
       <p class="who" lang="id">Untuk guru IPAS SD</p>
@@ -395,28 +395,28 @@
 
   <h2 class="sectitle" id="tentang"><span lang="id">Aplikasi kami selalu:</span><span lang="en">Our apps are:</span></h2>
   <div class="promise">
-    <div class="feat"><span class="ic">🎁</span>
+    <div class="feat"><span class="ic"><img class="e" src="img/art/hadiah.webp" alt="" width="96" height="96"></span>
       <span lang="id"><b>Aplikasi gratis, selamanya</b>Dibuat sebagai proyek sosial. Tanpa iklan, tanpa pembelian dalam aplikasi, tanpa biaya tersembunyi.</span>
       <span lang="en"><b>Apps free, forever</b>Built as a social project. No ads, no in-app purchases, no hidden costs.</span></div>
-    <div class="feat"><span class="ic">📶</span>
+    <div class="feat"><span class="ic"><img class="e" src="img/art/sinyal.webp" alt="" width="96" height="96"></span>
       <span lang="id"><b>Bekerja tanpa internet</b>Semua berjalan di perangkat — agar bisa dipakai di mana saja, termasuk daerah dengan jaringan terbatas.</span>
       <span lang="en"><b>Works without internet</b>Everything runs on the device — so it can be used anywhere, including areas with limited connectivity.</span></div>
-    <div class="feat"><span class="ic">🛡️</span>
+    <div class="feat"><span class="ic"><img class="e" src="img/art/perisai.webp" alt="" width="96" height="96"></span>
       <span lang="id"><b>Menghormati privasi</b>Tanpa pelacak dan tanpa data pribadi. Data belajar tersimpan di HP masing-masing, bukan di server kami.</span>
       <span lang="en"><b>Respects privacy</b>No trackers and no personal data. Learning data stays on each phone, not on our servers.</span></div>
   </div>
 
   <div class="app support">
-    <div class="feat"><span class="ic">🤝</span>
+    <div class="feat"><span class="ic"><img class="e" src="img/art/hati.webp" alt="" width="96" height="96"></span>
       <span lang="id"><b>Mendukung guru Indonesia</b>Kami mendukung <a href="https://ioa.or.id">IOA</a> (ioa.or.id) dalam meningkatkan kompetensi guru di Indonesia — termasuk pelatihan kepemimpinan transformasional bagi para guru.</span>
       <span lang="en"><b>Supporting Indonesian teachers</b>We support <a href="https://ioa.or.id">IOA</a> (ioa.or.id) in raising teacher competence across Indonesia — including transformational-leadership training for teachers.</span></div>
   </div>
 
   <footer>
-    <p lang="id">Dikembangkan dengan 💚 di <b>Eramuse House</b>.<br>
+    <p lang="id">Dikembangkan dengan <img class="e" src="img/art/hati-hijau.webp" alt="" width="96" height="96"> di <b>Eramuse House</b>.<br>
        Pertanyaan atau masukan? <a href="mailto:eramusehouse@gmail.com">eramusehouse@gmail.com</a><br>
        Ikuti kami di Instagram: <a href="https://www.instagram.com/eramuse.house/" target="_blank" rel="noopener">@eramuse.house</a></p>
-    <p lang="en">Made with 💚 at <b>Eramuse House</b>.<br>
+    <p lang="en">Made with <img class="e" src="img/art/hati-hijau.webp" alt="" width="96" height="96"> at <b>Eramuse House</b>.<br>
        Questions or feedback? <a href="mailto:eramusehouse@gmail.com">eramusehouse@gmail.com</a><br>
        Follow us on Instagram: <a href="https://www.instagram.com/eramuse.house/" target="_blank" rel="noopener">@eramuse.house</a></p>
     <p lang="id"><b>AyoMath:</b> <a href="privacy.html">Privasi</a> · <a href="terms.html">Syarat Penggunaan</a><br>
@@ -538,8 +538,8 @@ async function main() {
   for (let round = 0; round < 2; round++) {
     for (const t of items) {
       const s = document.createElement(t.href ? 'a' : 'span');
-      s.className = 'it';
-      s.textContent = `🏆 ${t.text}`;
+      s.className = 'it pre-piala';
+      s.textContent = t.text;
       if (t.href) {
         s.href = t.href; s.target = '_blank'; s.rel = 'noopener';
         const go = document.createElement('span');

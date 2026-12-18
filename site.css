@@ -3,18 +3,42 @@
    Every colour is a token, so the dark scheme only swaps tokens and the
    few fixed surfaces; it follows the system setting (no toggle). */
 :root{color-scheme:light dark;
-  --teal:#1F9E8E;--violet:#6C5CE7;--green:#2E9E5B;--green-dark:#1B7A42;--coral:#FF6B6B;
-  --night:#0E1730;--night2:#1B2A52;--gold:#E9B949;
-  --bg:#F7F8FC;--surface:#fff;--surface2:#eef0f5;--text:#2D2A45;--muted:#6b6880;
-  --line:rgba(45,42,69,.12);--shadow:rgba(45,42,69,.06);--nav-bg:rgba(247,248,252,.92);
-  --tint:linear-gradient(135deg,#f0eefe,#e7fbf7);--tick-bg:#f2fbf9}
+  /* Same palette as the AyoMath app (lib/theme.dart): a sunny sky by day,
+     a purple night sky in the dark scheme. */
+  --teal:#0B9A93;--violet:#7C45DE;--green:#22A866;--green-dark:#1B7A42;--coral:#EE4F5E;
+  --night:#161029;--night2:#2A1E52;--gold:#F2B21C;
+  --bg:#D9E6FF;--surface:#fff;--surface2:#E2E4FA;--text:#251C4D;--muted:#574F7E;
+  --line:rgba(37,28,77,.13);--shadow:rgba(37,28,77,.10);--nav-bg:rgba(214,234,255,.9);
+  --tint:linear-gradient(135deg,#F3ECFF,#E3F8F5);--tick-bg:#F2FBF9;
+  --sky:linear-gradient(180deg,#A6D6FF 0%,#D9E6FF 48%,#FFDDEC 100%);
+  --sky-art:url(img/sky/sun.svg) right -90px top -90px/300px no-repeat,
+    url(img/sky/cloud.svg) right 4% top 46%/190px no-repeat,
+    url(img/sky/cloud.svg) left -40px bottom 12%/220px no-repeat,
+    url(img/sky/rainbow.svg) left -140px top 34%/min(620px,120vw) no-repeat}
 @media (prefers-color-scheme:dark){
-  :root{--bg:#13112A;--surface:#1E1A38;--surface2:#2A2548;--text:#EEEAFB;--muted:#ABA5C6;
-    --line:rgba(255,255,255,.13);--shadow:rgba(0,0,0,.35);--nav-bg:rgba(19,17,42,.92);
-    --tint:linear-gradient(135deg,#242047,#16302E);--tick-bg:#172A2A;--green-dark:#5FD39A}
+  :root{--bg:#1C1638;--surface:#2A2150;--surface2:#372C66;--text:#F1ECFF;--muted:#B4A8D2;
+    --teal:#19ADA5;--violet:#8A5CE6;--gold:#F0BE4D;
+    --line:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.35);--nav-bg:rgba(28,22,56,.9);
+    --tint:linear-gradient(135deg,#2E2458,#1C3A44);--tick-bg:#1C2F3A;--green-dark:#55DB98;
+    --sky:linear-gradient(180deg,#2A1E52 0%,#161029 100%);
+    --sky-art:url(img/sky/moon.svg) right 3% top 36%/140px no-repeat,
+      url(img/sky/planet.svg) right -150px bottom 10%/420px no-repeat,
+      url(img/sky/stars.svg) 0 0/480px}
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+/* The sky sits on a fixed layer behind the page (a fixed pseudo-element,
+   because background-attachment:fixed is unreliable on iOS). */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--sky-art),var(--sky)}
+@media print{body::before{display:none}}
+
+/* Our own drawings in place of emoji (img/art, exported from the app by
+   tool/art/export_art_test.dart). */
+img.e{display:inline-block!important;width:1.3em!important;height:1.3em!important;vertical-align:-.3em;margin:0 .15em 0 0!important;border:0!important;border-radius:0!important;box-shadow:none!important;flex:0 0 auto}
+.feat .ic img.e{width:32px!important;height:32px!important;margin:0!important;vertical-align:0}
+.logo img.e{width:1.15em!important;height:1.15em!important;margin:0!important;vertical-align:0}
+.pre-piala::before{content:"";display:inline-block;width:1.3em;height:1.3em;margin-right:.35em;vertical-align:-.3em;background:url(img/art/piala.webp) center/contain no-repeat}
+.pre-roket::before{content:"";display:inline-block;width:1.3em;height:1.3em;margin-right:.35em;vertical-align:-.3em;background:url(img/art/roket.webp) center/contain no-repeat}
 
 /* Top bar: brand, section links, ID/EN */
 .nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
