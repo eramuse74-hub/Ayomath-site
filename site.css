@@ -26,7 +26,7 @@
     --sky:linear-gradient(180deg,#2A1E52 0%,#161029 100%);
     --sky-art:url(img/sky/moon.svg) right 3% top 36%/140px no-repeat,
       url(img/sky/planet.svg) right -150px bottom 10%/420px no-repeat,
-      url(img/sky/stars.svg) 0 0/480px}
+      url(img/sky/stars.svg) 0 0/1600px}
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
