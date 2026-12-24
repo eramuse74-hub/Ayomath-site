@@ -1,0 +1,16 @@
+/* desa.css: the AyoMath app's look (Desa Ceria) for the Lomba pages: one
+   night-blue background, flat panels with a solid edge, Baloo 2 headings, the
+   yellow main button. Same colours as the hub and ayomath/. Loaded last.
+   The rocket arena keeps its own night sky. */
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo2-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#151E32;--surface:#232F47;--surface2:#294553;--line:#3B4D67;--muted:#C6D4E2;--teal:#81E5C9;--gold:#FFCE59;--text:#FFFAF0;--edge:#0C1427;
+  --nav-bg:rgba(21,30,50,.94);--tick-bg:#232F47;--tint:#232F47}
+body::before{display:none}
+h1,h2,h3,.btn,.sectitle,.feat span>b:first-child{font-family:"Baloo 2",-apple-system,Segoe UI,Roboto,sans-serif;font-weight:700}
+.card,.app{border:1px solid var(--line);border-radius:20px;box-shadow:0 3px 0 var(--edge)}
+a.teal,.lang button.on{color:#16282B}
+a.btn{border-radius:16px}
+a.violet,a.green{background:var(--surface2);color:var(--teal)}
+a.ghost,a.ghost-green{border-color:var(--line);color:var(--teal)}
+.filters button.on{color:#16282B}
+.masuk button{background:var(--gold);color:#1d1603}
