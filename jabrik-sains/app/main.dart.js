@@ -105850,8 +105850,8 @@ e===$&&B.a()}else e=a
 k.push(new B.aN(new B.aa(p,0,p,0),new B.a6A(i,o,g,f,h,e,a),a))}a1.push(new B.aN(new B.aa(0,0,0,q),B.bh(k,A.X,A.eF,A.L,0),a))}return B.aH(a1,A.X,A.H,A.L)},
 $S:680}
 B.a_3.prototype={
-D(a){var s=null,r=B.aT(s,B.dp(A.blc,120,120),A.O,s,s,A.Ye,s,s,s,new B.aa(14.399999999999999,14.399999999999999,14.399999999999999,14.399999999999999),s,s,s),q=B.dp(s,s,24),p=A.d1.dh(0.18),o=B.ak(30),n=B.cb(A.d1.dh(0.55),1),m=t.p
-return B.bh(B.b([r,q,B.aH(B.b([new B.Qm(38,s),A.bf,B.aT(s,B.r("Panduan untuk Guru",s,s,s,s,B.dO(s,s,A.af,s,s,s,s,s,s,s,s,13,s,s,A.b5,s,s,!0,s,s,s,s,s,s,s,s),s,s),A.O,s,s,new B.aL(p,s,n,o,s,s,A.a4),s,s,s,A.pi,s,s,s)],m),A.a3,A.H,A.c_)],m),A.X,A.eF,A.L,0)}}
+D(a){var s=null,r=B.aT(s,B.dp(A.blc,120,120),A.O,s,s,A.Ye,s,s,s,new B.aa(14.399999999999999,14.399999999999999,14.399999999999999,14.399999999999999),s,s,s),q=B.dp(s,s,24),p=A.d1.dh(0.18),o=B.ak(30),n=B.cb(A.d1.dh(0.55),1),m=$.m===A.o?"A Guide for Teachers":"Panduan untuk Guru",l=t.p
+return B.bh(B.b([r,q,B.aH(B.b([new B.Qm(38,s),A.bf,B.aT(s,B.r(m,s,s,s,s,B.dO(s,s,A.af,s,s,s,s,s,s,s,s,13,s,s,A.b5,s,s,!0,s,s,s,s,s,s,s,s),s,s),A.O,s,s,new B.aL(p,s,n,o,s,s,A.a4),s,s,s,A.pi,s,s,s)],l),A.a3,A.H,A.c_)],l),A.X,A.eF,A.L,0)}}
 B.a6A.prototype={
 D(a){var s=this,r=null,q=s.d,p=B.ak(12),o=B.cb(A.F,2.5),n=B.aQb(s.e*3.141592653589793/180,new B.iN(B.aT(r,B.Fj(!1,"\ud83c\udf31",s.c),A.d0,r,r,new B.aL(A.F,r,o,p,A.b2P,r,A.a4),r,q*0.75,r,A.w0,r,r,q),r))
 q=s.r
