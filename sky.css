@@ -1,0 +1,22 @@
+/* sky.css: one night sky for the hub and the two app pages, each in its own
+   colour (--s1 top, --s2 middle, --s3 bottom; --col = width of the text column).
+   Stars never run behind words: they sit in a band under the top row, in the
+   side margins of wide screens, and above the footer. Loaded last. */
+body::before{background:linear-gradient(180deg,var(--s1) 0%,var(--s2) 45%,var(--s3) 100%)}
+.skyband{position:relative}
+.skyband::after,footer::before{content:"";display:block;height:72px;pointer-events:none;
+  background:url(img/sky/moon.svg) 0 50%/72px no-repeat,url(img/sky/planet-kecil.svg) 100% 50%/100px no-repeat,url(img/sky/band.svg) 50% 0/360px 72px repeat-x}
+/* App pages: the band hangs below the top row, and the page makes room for it */
+.langbar.skyband{margin-bottom:72px}
+.langbar.skyband::after{position:absolute;left:0;right:0;top:100%}
+/* Hub: the band opens the header */
+header.skyband{padding-top:0;display:flex;flex-direction:column}
+header.skyband::after{order:-1;align-self:stretch}
+footer::before{margin-bottom:18px;background-position:100% 50%,0 50%,50% 0}
+@media (min-width:1080px){
+  /* Stars in the margins only, fixed while the page scrolls */
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/sky/stars.svg) 0 0/1600px;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(50% - var(--col)/2 - 14px),transparent calc(50% - var(--col)/2),transparent calc(50% + var(--col)/2),#000 calc(50% + var(--col)/2 + 14px));
+    mask-image:linear-gradient(90deg,#000 calc(50% - var(--col)/2 - 14px),transparent calc(50% - var(--col)/2),transparent calc(50% + var(--col)/2),#000 calc(50% + var(--col)/2 + 14px))}
+}
+@media print{body::after,.skyband::after,footer::before{display:none}}

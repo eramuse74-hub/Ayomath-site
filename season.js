@@ -61,7 +61,7 @@
   }
   var art = '<svg aria-hidden="true">' +
     '<svg x="100%" y="0" width="1" height="1" overflow="visible"><g class="fire" opacity=".38">' +
-    burst(-62, 78, 34, '#FFCE59', '') + burst(-150, 108, 20, '#81E5C9', 'b') + burst(-14, 122, 18, '#FF9A8B', 'c') +
+    burst(-62, 78, 34, '#FFCE59', '') + burst(-14, 122, 18, '#FF9A8B', 'c') +
     '</g></svg><path d="' + wire + '" stroke="#1D1B45" stroke-width="2.5" fill="none"/>' + bulbs + '</svg>';
 
   var who = jabrik ? ['Dari Jabrik Sains untuk Bapak dan Ibu Guru.', 'From Jabrik Sains, to every teacher.']
