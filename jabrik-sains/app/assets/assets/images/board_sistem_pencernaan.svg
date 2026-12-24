@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 236">
+  <g stroke="#fffdf0" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 58A29 29 0 1 1 158 58M132 58L132 66Q96 70 92 92L88 140M158 58L158 66Q194 70 198 92L202 140M108 104Q112 150 104 206M182 104Q178 150 186 206" stroke-width="2"/>
+    <path d="M136 40Q145 48 154 40"/>
+    <path d="M145 46V104Q146 110 156 108Q174 106 172 124Q169 142 148 140Q138 140 138 148" stroke="#ffd76a"/>
+    <path d="M138 148H164Q172 148 172 155T164 162H126Q118 162 118 169T126 176H164Q172 176 172 183T164 190H145V212" stroke="#8fd0ff"/>
+    <path d="M134 74L134 94M137.1 88.9L134 94L130.9 88.9M148.1 210.9L145 216L141.9 210.9"/>
+    <path d="M158 40L214 34M149 84L214 78M174 122L214 122M174 168L214 168" stroke-width="1.2" stroke-dasharray="3 4"/>
+  </g>
+</svg>
