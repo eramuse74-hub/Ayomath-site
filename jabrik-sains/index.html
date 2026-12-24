@@ -7,35 +7,18 @@
 <meta name="description" content="Jabrik Sains: teman mengajar IPAS SD Kelas 1–6 untuk guru Indonesia. 43 pelajaran selaras CP IPAS 2025 (Fase B–C, plus pengenalan Fase A), 105 eksperimen berbahan rumahan, rubrik penilaian, dan Modul Ajar siap ekspor. Gratis, tanpa internet, tanpa proyektor." data-en="Jabrik Sains: a primary-science (IPAS) teaching companion for Indonesian teachers, Grades 1–6. 43 lessons mapped to the 2025 IPAS curriculum (Phases B–C, plus Phase A introduction), 105 experiments with household materials, assessment rubrics and ready-to-export lesson plans. Free, offline, no projector needed.">
 <script src="../lang.js"></script>
 <link rel="stylesheet" href="../site.css">
-<meta name="theme-color" content="#FBF8F1" media="not all">
-<meta name="theme-color" content="#1C1638" media="all">
+<link rel="stylesheet" href="../app.css">
+<meta name="theme-color" content="#10251F">
 <style>
-  /* Jabrik Sains keeps its warm paper look in light mode; dark mode uses the shared dark tokens. */
-  @media not all{:root{--bg:#FBF8F1;--text:#1C2B22;--muted:#5A6B61;--line:#E7E2D6;--nav-bg:rgba(251,248,241,.92)}}
-  :root{--green-soft:#E3F5E9}
-  @media all{:root{--green-soft:#173326}}
-  .wrap{max-width:760px;margin:0 auto;padding:24px}
-  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;padding:8px 0}
-  .back:hover{color:var(--green-dark)}
-  header{text-align:center;padding:24px 24px 32px}
-  .logo{font-size:64px;line-height:1}
-  h1{font-size:34px;margin:12px 0 6px;font-weight:900}
-  .tag{color:var(--muted);font-size:17px;margin:0 auto;max-width:520px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin:16px 0}
-  .feat{margin:14px 0}
-  .btns{justify-content:center;gap:12px}
-  a.btn{padding:12px 20px}
-  .sectitle{font-size:24px;font-weight:900;margin:36px 0 4px;text-align:center}
-  .subtle{color:var(--muted);text-align:center;margin:0 auto 10px;max-width:520px}
-  .beats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
-  .beat{background:var(--green-soft);color:var(--green-dark);font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px}
-  .promise{background:var(--green-soft);border-radius:20px;padding:24px;margin:16px 0;color:var(--green-dark)}
-  footer{padding:32px 24px 48px}
-  footer a{color:var(--green-dark)}
-  /* ID ⇄ EN toggle — see ../lang.js */
-  .langbar{display:flex;justify-content:space-between;align-items:center}
-  .langbar .lang{margin-left:auto}
-  .lang button.on{background:var(--green)}
+  :root{--bg:#10251F;--surface:#1C382E;--line:#365B4C;--soft:#24493B;--accent:#86E3A8;--teal:#86E3A8;--green-dark:#86E3A8;
+    --gold:#FFE49A;--text:#FFFAF0;--muted:#BDD5C9;--edge:#091812}
+  .stage{position:relative;display:flex;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 0 0;overflow:hidden}
+  .stage .phone{width:56%;max-width:230px;height:auto;border-radius:18px 18px 0 0;display:block;margin-bottom:-60px}
+  .stage .bit{position:absolute;width:17%;max-width:74px;height:auto}
+  .beats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;list-style:none;margin:0;padding:0;counter-reset:b}
+  .beats li{counter-increment:b;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--edge);padding:10px 12px;font:700 18px/1.2 "Baloo 2",sans-serif;display:flex;align-items:center;gap:10px}
+  .beats li::before{content:counter(b);flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#402D15;display:grid;place-items:center;font-size:17px}
+  @media (min-width:640px){.beats{grid-template-columns:repeat(3,1fr)}}
 </style>
 <script data-goatcounter="https://esumar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -49,23 +32,93 @@
     </span>
   </div>
 
-  <header>
-    <div class="logo"><img class="e" src="../img/art/daun.webp" alt="" width="96" height="96"></div>
-    <h1>Jabrik Sains</h1>
-    <p class="tag" lang="id">Teman mengajar IPAS untuk guru SD — tanpa internet, tanpa proyektor.</p>
-    <p class="tag" lang="en">A science (IPAS) teaching companion for primary teachers — no internet, no projector.</p>
-    <div class="btns">
-      <a class="playbadge" href="https://play.google.com/store/apps/details?id=com.rickola.jabrik_sains"><img lang="id" src="../img/google-play-badge-id.png" alt="Dapatkan di Google Play" width="646" height="250"><img lang="en" src="../img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
-      <a class="btn green" href="app/"><span lang="id"><img class="e" src="../img/art/bumi.webp" alt="" width="96" height="96"> Coba Langsung di Browser</span><span lang="en"><img class="e" src="../img/art/bumi.webp" alt="" width="96" height="96"> Try it in your Browser</span></a>
-      <a class="btn ghost-green" href="https://app.skeddo.com/g/4d30b11f-6726-4dd9-aa25-3c546d68f1a8/jabrik-sains" target="_blank" rel="noopener"><span lang="id">💬 Grup Guru di Skeddo</span><span lang="en">💬 Teachers' Group on Skeddo</span></a>
-      <a class="btn ghost-green" href="privacy.html"><span lang="id">Kebijakan Privasi &amp; Ketentuan</span><span lang="en">Privacy Policy &amp; Terms</span></a>
-    </div>
-    <p class="subtle" style="margin-top:14px;font-size:14px" lang="id"><b>Sudah ada di Google Play!</b> Pasang di HP Android,
+  <header class="hero">
+    <div>
+      <div class="top"><img src="art/jabrik.webp" width="360" height="327" alt=""><h1>Jabrik Sains</h1></div>
+      <p class="tag" lang="id">Teman mengajar IPAS untuk guru SD — tanpa internet, tanpa proyektor.</p>
+      <p class="tag" lang="en">A science (IPAS) teaching companion for primary teachers — no internet, no projector.</p>
+      <ul class="chips"><li><span lang="id">Gratis</span><span lang="en">Free</span></li><li><span lang="id">Tanpa iklan</span><span lang="en">No ads</span></li><li><span lang="id">Kelas 1–6</span><span lang="en">Grades 1–6</span></li></ul>
+      <div class="btns">
+        <a class="playbadge" href="https://play.google.com/store/apps/details?id=com.rickola.jabrik_sains"><img lang="id" src="../img/google-play-badge-id.png" alt="Dapatkan di Google Play" width="646" height="250"><img lang="en" src="../img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
+        <a class="btn quiet" href="app/"><span lang="id">Coba Langsung di Browser</span><span lang="en">Try it in your Browser</span></a>
+      </div>
+      <p class="small" lang="id"><b>Sudah ada di Google Play!</b> Pasang di HP Android,
        atau langsung buka versi browser di HP atau laptop tanpa memasang apa pun.</p>
-    <p class="subtle" style="margin-top:14px;font-size:14px" lang="en"><b>Now on Google Play!</b> Install it on an Android phone,
+      <p class="small" lang="en"><b>Now on Google Play!</b> Install it on an Android phone,
        or open the browser version straight away on a phone or laptop — nothing to install.</p>
+    </div>
+    <div class="stage">
+      <img class="bit" style="left:4%;top:8%" src="art/kupu.webp" width="160" height="160" alt="">
+      <img class="bit" style="right:4%;top:10%" src="art/lampu.webp" width="160" height="160" alt="">
+      <img class="bit" style="left:3%;top:44%" src="art/magnet.webp" width="160" height="160" alt="">
+      <img class="bit" style="right:3%;top:46%" src="art/daun.webp" width="160" height="160" alt="">
+      <img class="phone" src="screenshots/03_amati.webp" width="600" height="1200" alt="Di kelas: gambar siklus air dan naskah lisan untuk guru" data-en="In class: the water cycle picture and the teacher's spoken script">
+    </div>
   </header>
 
+  <div class="cards three">
+    <div class="feat"><span class="ic"><img class="art" src="art/burung.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>43 pelajaran, selaras CP IPAS 2025</b>Tiap pelajaran Fase B–C mencantumkan kalimat Capaian Pembelajaran (BSKAP 046/H/KR/2025) yang dilayaninya, plus materi pengenalan Fase A dan paket Pengayaan <img class="e" src="../img/art/bintang-kilau.webp" alt="" width="96" height="96">.</span>
+      <span lang="en"><b>43 lessons, mapped to the 2025 IPAS curriculum</b>Every Phase B–C lesson cites the learning outcome (CP) it serves, plus Phase A introductory material and <img class="e" src="../img/art/bintang-kilau.webp" alt="" width="96" height="96"> Enrichment packs.</span></div>
+    <div class="feat"><span class="ic"><img class="art" src="art/labu.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>105 eksperimen berbahan rumahan</b>Semua memakai bahan murah &amp; mudah dicari di desa, sudah dicek kebenaran sainsnya, dengan tingkat keamanan yang jelas.</span>
+      <span lang="en"><b>105 experiments with household materials</b>All use cheap materials that are easy to find in a village, science-checked, with clear safety levels.</span></div>
+    <div class="feat"><span class="ic"><img class="art" src="art/gunung.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>40 Percobaan Wow</b>Kegiatan singkat yang mengejutkan, di luar kurikulum. Ajak anak menebak dulu, lalu buktikan. Delapan bisa dilakukan tanpa alat, dan ada saran "Punya 5 menit?" di 20 pelajaran.</span>
+      <span lang="en"><b>40 Wow experiments</b>Short, surprising activities outside the curriculum. Let children guess first, then find out. Eight need no equipment, and 20 lessons suggest one for when you have five minutes.</span></div>
+  </div>
+
+  <h2 class="sectitle" lang="id">Lihat di kelas</h2>
+  <h2 class="sectitle" lang="en">See it in class</h2>
+  <p class="subtle" lang="id">Pilih fase, buka pelajaran, lalu ikuti naskah lisannya babak demi babak di kelas.</p>
+  <p class="subtle" lang="en">Pick a phase, open a lesson, then follow its spoken script beat by beat in class.</p>
+  <div class="shots" tabindex="0" role="group" aria-label="Tangkapan layar Jabrik Sains / Jabrik Sains screenshots">
+    <figure><img src="screenshots/02_persiapan.webp" width="600" height="1200" alt="Persiapan pelajaran Bagian Tubuh Hewan" data-en="Preparing the lesson Parts of an Animal's Body" loading="lazy"><figcaption lang="id">Persiapan: tujuan, bahan, dan perkiraan waktu.</figcaption><figcaption lang="en">Preparation: the goal, materials and timing.</figcaption></figure>
+    <figure><img src="screenshots/03_amati.webp" width="600" height="1200" alt="Di kelas: babak Amati dengan gambar siklus air dan naskah lisan" data-en="In class: the Observe beat with the water cycle picture and spoken script" loading="lazy"><figcaption lang="id">Di kelas: naskah lisan siap dibacakan.</figcaption><figcaption lang="en">In class: a spoken script, ready to read out.</figcaption></figure>
+    <figure><img src="screenshots/04_temukan.webp" width="600" height="1200" alt="Di kelas: babak Temukan, sirip, sayap, cakar dan ekor" data-en="In class: the Discover beat with fins, wings, claws and tail" loading="lazy"><figcaption lang="id">Babak Temukan: apa fungsi tiap bagian?</figcaption><figcaption lang="en">The Discover beat: what is each part for?</figcaption></figure>
+    <figure><img src="screenshots/05_percobaan-wow.webp" width="600" height="1200" alt="Daftar 40 Percobaan Wow" data-en="The list of 40 Wow experiments" loading="lazy"><figcaption lang="id">40 Percobaan Wow, bisa dicari menurut bahan.</figcaption><figcaption lang="en">40 Wow experiments, searchable by material.</figcaption></figure>
+    <figure><img src="screenshots/06_modul-ajar.webp" width="600" height="1200" alt="Modul Ajar siap ekspor PDF" data-en="Lesson plan (Modul Ajar) ready to export as PDF" loading="lazy"><figcaption lang="id">Modul Ajar siap diekspor ke PDF.</figcaption><figcaption lang="en">A lesson plan, ready to export as PDF.</figcaption></figure>
+    <figure><img src="screenshots/01_beranda.webp" width="600" height="1200" alt="Beranda: pilih kelompok kelas atau cari pelajaran" data-en="Home: pick a grade group or search for a lesson" loading="lazy"><figcaption lang="id">Beranda: pilih kelas atau cari pelajaran.</figcaption><figcaption lang="en">Home: pick a grade group or search for a lesson.</figcaption></figure>
+    <figure><img src="screenshots/00_sampul.webp" width="600" height="1200" alt="Sampul Jabrik Sains: panduan IPAS untuk guru" data-en="Jabrik Sains cover: a science guide for teachers" loading="lazy"><figcaption lang="id">Sampul aplikasi.</figcaption><figcaption lang="en">The app cover.</figcaption></figure>
+  </div>
+
+  <h2 class="sectitle" lang="id">Enam babak tiap pelajaran</h2>
+  <h2 class="sectitle" lang="en">Six beats in every lesson</h2>
+  <p class="subtle" lang="id">Setiap pelajaran memakai alur yang sama, jadi guru cepat hafal polanya — sekitar 30 menit, dengan perkiraan waktu per babak.</p>
+  <p class="subtle" lang="en">Every lesson follows the same flow, so teachers learn the pattern quickly — about 30 minutes, with a time estimate per beat.</p>
+  <ol class="beats"><li><span lang="id">Pancing</span><span lang="en">Hook</span></li><li><span lang="id">Amati</span><span lang="en">Observe</span></li><li><span lang="id">Temukan</span><span lang="en">Discover</span></li><li><span lang="id">Coba</span><span lang="en">Try</span></li><li><span lang="id">Tanya</span><span lang="en">Ask</span></li><li><span lang="id">Kejutan</span><span lang="en">Surprise</span></li></ol>
+
+  <h2 class="sectitle" lang="id">Bantuan saat mengajar</h2>
+  <h2 class="sectitle" lang="en">Help while teaching</h2>
+  <div class="cards two">
+    <div class="feat"><span class="ic"><img class="art" src="../img/art/catatan.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>Modul Ajar format Kurikulum Merdeka</b>Ekspor PDF mengikuti struktur resmi (Informasi Umum / Komponen Inti / Lampiran) — siap diserahkan ke kepala sekolah.</span>
+      <span lang="en"><b>Lesson plans in Kurikulum Merdeka format</b>PDF export follows the official structure (General Information / Core Components / Appendices) — ready to hand to the principal.</span></div>
+    <div class="feat"><span class="ic"><img class="art" src="../img/art/target.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>Rubrik “apa yang dilihat”</b>Tiga tingkat — 🌱 Belum · <img class="e" src="../img/art/daun.webp" alt="" width="96" height="96"> Berkembang · <img class="e" src="../img/art/hati-hijau.webp" alt="" width="96" height="96"> Paham — berisi perilaku nyata yang bisa diamati, agar guru tak perlu menebak apakah anak benar-benar paham.</span>
+      <span lang="en"><b>“What you'll see” rubrics</b>Three levels — 🌱 Not yet · <img class="e" src="../img/art/daun.webp" alt="" width="96" height="96"> Developing · <img class="e" src="../img/art/hati-hijau.webp" alt="" width="96" height="96"> Got it — listing real, observable behaviours, so teachers never have to guess whether a child truly understands.</span></div>
+    <div class="feat"><span class="ic"><img class="art" src="../img/art/lampu.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>“Kalau anak bilang…”</b>Saat anak menjawab keliru, aplikasi membisikkan cara menanggapi yang hangat dan benar — untuk mata guru saja.</span>
+      <span lang="en"><b>“If a child says…”</b>When a child answers incorrectly, the app whispers a warm, correct way to respond — for the teacher's eyes only.</span></div>
+    <div class="feat"><span class="ic"><img class="art" src="../img/art/petir.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>Diferensiasi ringan</b>Jalur <img class="e" src="../img/art/petir.webp" alt="" width="96" height="96"> “sudah cepat paham” dan 🤔 “kalau masih bingung” untuk kelas dengan kecepatan berbeda-beda.</span>
+      <span lang="en"><b>Light differentiation</b>A <img class="e" src="../img/art/petir.webp" alt="" width="96" height="96"> “got it fast” path and a 🤔 “still confused” path for classes moving at different speeds.</span></div>
+    <div class="feat"><span class="ic"><img class="art" src="../img/art/hati.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>Lembar untuk orang tua</b>Sekali ketuk: bahan sederhana di rumah, 3 pertanyaan untuk diobrolkan, dan 1 kegiatan lanjutan — kirim lewat WhatsApp atau cetak.</span>
+      <span lang="en"><b>A sheet for parents</b>One tap: simple materials at home, 3 questions to talk about and 1 follow-up activity — send via WhatsApp or print.</span></div>
+    <div class="feat"><span class="ic"><img class="art" src="../img/art/roket.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>Sains masa kini</b>Tiap pelajaran Kelas 3+ menautkan materinya ke sains terkini — biomimikri, roket yang mendarat kembali, penjelajah Mars, MRI — semuanya fakta terverifikasi.</span>
+      <span lang="en"><b>Science today</b>Every Grade 3+ lesson links its topic to current science — biomimicry, rockets that land again, Mars rovers, MRI — all verified facts.</span></div>
+    <div class="feat"><span class="ic"><img class="art" src="../img/art/buku-buka.webp" alt="" width="44" height="44" loading="lazy"></span>
+      <span lang="id"><b>Jurnal &amp; portofolio</b>Catat refleksi tiap mengajar, lalu ekspor portofolio PDF — bukti mengajar yang rapi tanpa kerja tambahan.</span>
+      <span lang="en"><b>Journal &amp; portfolio</b>Note a reflection after each lesson, then export a PDF portfolio — tidy evidence of teaching with no extra work.</span></div>
+    <div class="feat"><span class="ic"><img class="e" src="../img/art/gembok.webp" alt="" width="96" height="96"></span>
+      <span lang="id"><b>Guru tidak pernah dipantau</b>Tidak ada dasbor pengawas, tidak ada nilai per-siswa yang dikirim ke mana pun. Semua tersimpan di HP Anda sendiri.</span>
+      <span lang="en"><b>Teachers are never monitored</b>No supervisor dashboard, no per-student grades sent anywhere. Everything stays on your own phone.</span></div>
+  </div>
+
+  <h2 class="sectitle" lang="id">Hadiah untuk guru</h2>
+  <h2 class="sectitle" lang="en">A gift to teachers</h2>
   <div class="card">
     <p lang="id">Jabrik Sains dibuat sebagai <b>hadiah untuk guru</b>: gratis, tanpa iklan, dan
        bisa dipakai sepenuhnya <b>tanpa internet</b>. Seluruh pelajaran dirancang
@@ -75,78 +128,17 @@
        usable <b>without internet</b>. Every lesson is designed to be
        <b>screen-optional</b> — the spoken script is warm and complete enough to carry
        a whole lesson period with the phone kept in your pocket.</p>
-
-    <div class="feat"><span class="ic"><img class="e" src="../img/art/buku.webp" alt="" width="96" height="96"></span>
-      <span lang="id"><b>43 pelajaran, selaras CP IPAS 2025</b>Tiap pelajaran Fase B–C mencantumkan kalimat Capaian Pembelajaran (BSKAP 046/H/KR/2025) yang dilayaninya, plus materi pengenalan Fase A dan paket Pengayaan <img class="e" src="../img/art/bintang-kilau.webp" alt="" width="96" height="96">.</span>
-      <span lang="en"><b>43 lessons, mapped to the 2025 IPAS curriculum</b>Every Phase B–C lesson cites the learning outcome (CP) it serves, plus Phase A introductory material and <img class="e" src="../img/art/bintang-kilau.webp" alt="" width="96" height="96"> Enrichment packs.</span></div>
-    <div class="feat"><span class="ic">🧪</span>
-      <span lang="id"><b>105 eksperimen berbahan rumahan</b>Semua memakai bahan murah &amp; mudah dicari di desa, sudah dicek kebenaran sainsnya, dengan tingkat keamanan yang jelas.</span>
-      <span lang="en"><b>105 experiments with household materials</b>All use cheap materials that are easy to find in a village, science-checked, with clear safety levels.</span></div>
-    <div class="feat"><span class="ic">✨</span>
-      <span lang="id"><b>40 Percobaan Wow</b>Kegiatan singkat yang mengejutkan, di luar kurikulum. Ajak anak menebak dulu, lalu buktikan. Delapan bisa dilakukan tanpa alat, dan ada saran "Punya 5 menit?" di 20 pelajaran.</span>
-      <span lang="en"><b>40 Wow experiments</b>Short, surprising activities outside the curriculum. Let children guess first, then find out. Eight need no equipment, and 20 lessons suggest one for when you have five minutes.</span></div>
-    <div class="feat"><span class="ic">📄</span>
-      <span lang="id"><b>Modul Ajar format Kurikulum Merdeka</b>Ekspor PDF mengikuti struktur resmi (Informasi Umum / Komponen Inti / Lampiran) — siap diserahkan ke kepala sekolah.</span>
-      <span lang="en"><b>Lesson plans in Kurikulum Merdeka format</b>PDF export follows the official structure (General Information / Core Components / Appendices) — ready to hand to the principal.</span></div>
-    <div class="feat"><span class="ic"><img class="e" src="../img/art/gembok.webp" alt="" width="96" height="96"></span>
-      <span lang="id"><b>Guru tidak pernah dipantau</b>Tidak ada dasbor pengawas, tidak ada nilai per-siswa yang dikirim ke mana pun. Semua tersimpan di HP Anda sendiri.</span>
-      <span lang="en"><b>Teachers are never monitored</b>No supervisor dashboard, no per-student grades sent anywhere. Everything stays on your own phone.</span></div>
   </div>
-
-  <h2 class="sectitle sk1" lang="id">Lihat Jabrik Sains</h2>
-  <h2 class="sectitle sk1" lang="en">See Jabrik Sains</h2>
-  <p class="subtle" lang="id">Pilih fase, buka pelajaran, lalu ikuti naskah lisannya babak demi babak di kelas.</p>
-  <p class="subtle" lang="en">Pick a phase, open a lesson, then follow its spoken script beat by beat in class.</p>
-  <div class="shots">
-    <img src="screenshots/00_sampul.webp" width="600" height="1200" alt="Sampul Jabrik Sains: panduan IPAS untuk guru" data-en="Jabrik Sains cover: a science guide for teachers" loading="lazy">
-    <img src="screenshots/01_beranda.webp" width="600" height="1200" alt="Beranda: pilih kelompok kelas atau cari pelajaran" data-en="Home: pick a grade group or search for a lesson" loading="lazy">
-    <img src="screenshots/02_persiapan.webp" width="600" height="1200" alt="Persiapan pelajaran Bagian Tubuh Hewan" data-en="Preparing the lesson Parts of an Animal's Body" loading="lazy">
-    <img src="screenshots/03_amati.webp" width="600" height="1200" alt="Di kelas: babak Amati dengan gambar siklus air dan naskah lisan" data-en="In class: the Observe beat with the water cycle picture and spoken script" loading="lazy">
-    <img src="screenshots/04_temukan.webp" width="600" height="1200" alt="Di kelas: babak Temukan, sirip, sayap, cakar dan ekor" data-en="In class: the Discover beat with fins, wings, claws and tail" loading="lazy">
-    <img src="screenshots/05_percobaan-wow.webp" width="600" height="1200" alt="Daftar 40 Percobaan Wow" data-en="The list of 40 Wow experiments" loading="lazy">
-    <img src="screenshots/06_modul-ajar.webp" width="600" height="1200" alt="Modul Ajar siap ekspor PDF" data-en="Lesson plan (Modul Ajar) ready to export as PDF" loading="lazy">
-  </div>
-
-  <h2 class="sectitle sk2" lang="id">Enam babak tiap pelajaran</h2>
-  <h2 class="sectitle sk2" lang="en">Six beats in every lesson</h2>
-  <p class="subtle" lang="id">Setiap pelajaran memakai alur yang sama, jadi guru cepat hafal polanya — sekitar 30 menit, dengan perkiraan waktu per babak.</p>
-  <p class="subtle" lang="en">Every lesson follows the same flow, so teachers learn the pattern quickly — about 30 minutes, with a time estimate per beat.</p>
-  <div class="beats">
-    <span class="beat" lang="id">🎣 Pancing</span><span class="beat" lang="en">🎣 Hook</span>
-    <span class="beat" lang="id">👀 Amati</span><span class="beat" lang="en">👀 Observe</span>
-    <span class="beat" lang="id"><img class="e" src="../img/art/lampu.webp" alt="" width="96" height="96"> Temukan</span><span class="beat" lang="en"><img class="e" src="../img/art/lampu.webp" alt="" width="96" height="96"> Discover</span>
-    <span class="beat" lang="id"><img class="e" src="../img/art/mikroskop.webp" alt="" width="96" height="96"> Coba</span><span class="beat" lang="en"><img class="e" src="../img/art/mikroskop.webp" alt="" width="96" height="96"> Try</span>
-    <span class="beat" lang="id">🙋 Tanya</span><span class="beat" lang="en">🙋 Ask</span>
-    <span class="beat" lang="id">🤯 Kejutan</span><span class="beat" lang="en">🤯 Surprise</span>
-  </div>
-
-  <h2 class="sectitle sk3" lang="id">Bantuan saat mengajar</h2>
-  <h2 class="sectitle sk3" lang="en">Help while teaching</h2>
-  <div class="card">
-    <div class="feat"><span class="ic">🔍</span>
-      <span lang="id"><b>Rubrik “apa yang dilihat”</b>Tiga tingkat — 🌱 Belum · <img class="e" src="../img/art/daun.webp" alt="" width="96" height="96"> Berkembang · <img class="e" src="../img/art/hati-hijau.webp" alt="" width="96" height="96"> Paham — berisi perilaku nyata yang bisa diamati, agar guru tak perlu menebak apakah anak benar-benar paham.</span>
-      <span lang="en"><b>“What you'll see” rubrics</b>Three levels — 🌱 Not yet · <img class="e" src="../img/art/daun.webp" alt="" width="96" height="96"> Developing · <img class="e" src="../img/art/hati-hijau.webp" alt="" width="96" height="96"> Got it — listing real, observable behaviours, so teachers never have to guess whether a child truly understands.</span></div>
-    <div class="feat"><span class="ic">🧭</span>
-      <span lang="id"><b>“Kalau anak bilang…”</b>Saat anak menjawab keliru, aplikasi membisikkan cara menanggapi yang hangat dan benar — untuk mata guru saja.</span>
-      <span lang="en"><b>“If a child says…”</b>When a child answers incorrectly, the app whispers a warm, correct way to respond — for the teacher's eyes only.</span></div>
-    <div class="feat"><span class="ic">🧩</span>
-      <span lang="id"><b>Diferensiasi ringan</b>Jalur <img class="e" src="../img/art/petir.webp" alt="" width="96" height="96"> “sudah cepat paham” dan 🤔 “kalau masih bingung” untuk kelas dengan kecepatan berbeda-beda.</span>
-      <span lang="en"><b>Light differentiation</b>A <img class="e" src="../img/art/petir.webp" alt="" width="96" height="96"> “got it fast” path and a 🤔 “still confused” path for classes moving at different speeds.</span></div>
-    <div class="feat"><span class="ic">👪</span>
-      <span lang="id"><b>Lembar untuk orang tua</b>Sekali ketuk: bahan sederhana di rumah, 3 pertanyaan untuk diobrolkan, dan 1 kegiatan lanjutan — kirim lewat WhatsApp atau cetak.</span>
-      <span lang="en"><b>A sheet for parents</b>One tap: simple materials at home, 3 questions to talk about and 1 follow-up activity — send via WhatsApp or print.</span></div>
-    <div class="feat"><span class="ic"><img class="e" src="../img/art/roket.webp" alt="" width="96" height="96"></span>
-      <span lang="id"><b>Sains masa kini</b>Tiap pelajaran Kelas 3+ menautkan materinya ke sains terkini — biomimikri, roket yang mendarat kembali, penjelajah Mars, MRI — semuanya fakta terverifikasi.</span>
-      <span lang="en"><b>Science today</b>Every Grade 3+ lesson links its topic to current science — biomimicry, rockets that land again, Mars rovers, MRI — all verified facts.</span></div>
-    <div class="feat"><span class="ic">📓</span>
-      <span lang="id"><b>Jurnal &amp; portofolio</b>Catat refleksi tiap mengajar, lalu ekspor portofolio PDF — bukti mengajar yang rapi tanpa kerja tambahan.</span>
-      <span lang="en"><b>Journal &amp; portfolio</b>Note a reflection after each lesson, then export a PDF portfolio — tidy evidence of teaching with no extra work.</span></div>
-  </div>
-
-  <div class="promise">
+  <div class="cards" style="margin-top:12px">
     <div class="feat"><span class="ic"><img class="e" src="../img/art/hati-hijau.webp" alt="" width="96" height="96"></span>
       <span lang="id"><b>Janji inti kami</b>Tanpa internet · di perangkat saja · screen-optional · guru tidak pernah dipantau · tanpa nilai per-siswa · sains terverifikasi.</span>
       <span lang="en"><b>Our core promise</b>No internet · on-device only · screen-optional · teachers never monitored · no per-student grades · verified science.</span></div>
+  </div>
+
+  <div class="btns mid" style="margin-top:28px">
+    <a class="playbadge" href="https://play.google.com/store/apps/details?id=com.rickola.jabrik_sains"><img lang="id" src="../img/google-play-badge-id.png" alt="Dapatkan di Google Play" width="646" height="250"><img lang="en" src="../img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250"></a>
+    <a class="btn quiet" href="app/"><span lang="id">Coba Langsung di Browser</span><span lang="en">Try it in your Browser</span></a>
+    <a class="btn quiet" href="https://app.skeddo.com/g/4d30b11f-6726-4dd9-aa25-3c546d68f1a8/jabrik-sains" target="_blank" rel="noopener"><span lang="id">Grup Guru di Skeddo</span><span lang="en">Teachers' Group on Skeddo</span></a>
   </div>
 
   <footer>
