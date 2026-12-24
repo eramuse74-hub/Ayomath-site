@@ -7,187 +7,195 @@
 <title>AyoMath — sampul animasi</title>
 <style>
   :root { color-scheme: dark; }
-  html, body { margin: 0; height: 100%; background: #0b0716; overflow: hidden; }
-  .stage-wrap { position: fixed; inset: 0; display: grid; place-items: center; }
-  .stage {
-    position: relative; overflow: hidden; background: #0b0716;
-    aspect-ratio: 9 / 16; height: 100vh; max-width: 100vw;
-  }
-  @supports not (aspect-ratio: 9 / 16) { .stage { width: 56.25vh; } }
-  .stage > * { position: absolute; left: 0; top: 0; }
-  .bg { width: 100%; height: 100%; object-fit: cover; }
-  canvas { width: 100%; height: 100%; pointer-events: none; }
-  .layer { will-change: transform; transform-origin: 50% 50%; pointer-events: none; }
-  .layer img { display: block; width: 100%; height: 100%; }
-  /* each character has its own motion: Oren bobs, the robot rocks, the spider scuttles, the logo breathes */
-  .float   { animation: bob 4.2s ease-in-out infinite; }
-  .rock    { animation: rock 3.1s ease-in-out infinite; transform-origin: 50% 100%; }
-  .scuttle { animation: scuttle 2.3s ease-in-out infinite; transform-origin: 50% 100%; }
-  .breathe { animation: breathe 6s ease-in-out infinite; }
-  @keyframes bob     { 0%,100% { translate: 0 0; } 50% { translate: 0 -0.6%; } }
-  @keyframes rock    { 0%,100% { rotate: -1.4deg; translate: 0 0; } 25%,75% { translate: 0 -0.25%; } 50% { rotate: 1.4deg; translate: 0 0; } }
-  @keyframes scuttle { 0%,100% { translate: 0 0; rotate: 0deg; } 30% { translate: 1.2% -0.15%; rotate: 2deg; } 60% { translate: -0.8% 0; rotate: -1.5deg; } }
-  @keyframes breathe { 0%,100% { scale: 1; } 50% { scale: 1.012; } }
-  @media (prefers-reduced-motion: reduce) {
-    .float, .rock, .scuttle, .breathe { animation: none; }
-  }
+  html, body { margin: 0; height: 100%; background: #04081c; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  canvas { display: block; height: 100vh; width: 56.25vh; max-width: 100vw; max-height: 177.78vw; cursor: pointer; }
 </style>
 </head>
 <body>
-<div class="stage-wrap">
-  <div class="stage" id="stage">
-    <img class="bg" src="bg.webp" alt="AyoMath: Oren si kucing berdiri di atas dadu kristal, di depan kastil dan galaksi penuh simbol matematika" draggable="false">
-    <canvas id="glyphs"></canvas>
-    <div class="layer" data-layer="dice"><img src="dice.webp" alt="" draggable="false"></div>
-    <div class="layer float" data-layer="cat"><img src="cat.webp" alt="" draggable="false"></div>
-    <div class="layer scuttle" data-layer="spider"><img src="spider.webp" alt="" draggable="false"></div>
-    <div class="layer rock" data-layer="robot"><img src="robot.webp" alt="" draggable="false"></div>
-    <div class="layer breathe" data-layer="logo"><img src="logo.webp" alt="AyoMath — The Math Adventure" draggable="false"></div>
-    <canvas id="sparkle"></canvas>
-  </div>
-</div>
-<script src="layout.js"></script>
+<canvas id="c" role="img" aria-label="AyoMath: Oren si kucing berjubah merah berdiri di tebing, memandang galaksi simbol matematika"></canvas>
 <script>
+// The game's opening screen (lib/splash_cover.dart) for the web: the fixed parts
+// are pictures from tool/art/export_cover_test.dart, the rest is drawn here in
+// the same 720 x 1280 units. A click makes Oren leap into the galaxy.
 (() => {
-  const L = window.COVER_LAYOUT;
-  const stage = document.getElementById('stage');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.getElementById('c'), x = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EYE = [372, 514.3], TILT = -0.30, FLAT = 0.5, PI2 = Math.PI * 2;
+  const RINGS = [[92, 8, 16], [165, 11, 26], [248, 14, 36], [335, 15, 46]];
+  const RES = 0.8; // sign pictures: px per unit
+  const pics = {};
+  const load = n => new Promise((ok, no) => {
+    const i = new Image(); i.onload = () => { pics[n] = i; ok(); }; i.onerror = no; i.src = n + '.webp';
+  });
 
-  // ---- place the cut-out layers from the compositor's layout (fractions of the stage) ----
-  const layers = {};
-  for (const el of stage.querySelectorAll('.layer')) {
-    const name = el.dataset.layer, p = L.layers[name];
-    if (!p) continue;
-    el.style.left = (p.x * 100) + '%'; el.style.top = (p.y * 100) + '%';
-    el.style.width = (p.w * 100) + '%'; el.style.height = (p.h * 100) + '%';
-    layers[name] = el;
-  }
-  // parallax depth: how far each layer shifts for a full tilt (fraction of stage width)
-  const depth = { dice: 0.012, cat: 0.018, spider: 0.030, robot: 0.024, logo: 0.008 };
-
-  // ---- canvases ----
-  const gc = document.getElementById('glyphs'), gx = gc.getContext('2d');
-  const sc = document.getElementById('sparkle'), sx = sc.getContext('2d');
-  let W = 0, H = 0, dpr = 1;
   function resize() {
-    const r = stage.getBoundingClientRect();
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = Math.round(r.width); H = Math.round(r.height);
-    for (const c of [gc, sc]) { c.width = W * dpr; c.height = H * dpr; }
-    gx.setTransform(dpr, 0, 0, dpr, 0, 0); sx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    spriteCache.clear();
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.min(720, Math.round(r.width * d)); cv.height = Math.round(cv.width * 16 / 9);
   }
-  addEventListener('resize', resize);
-
-  // ---- glyphs flowing along the galaxy swirl ----
-  const SYMBOLS = ['π','Σ','∫','∞','Δ','Ω','√','≈','÷','×','½','⅓','¾','θ','λ','∑','≠','≤','+','=','7','3','9','4','12','x²','dx','∮','φ','∂'];
-  const BINARY = ['0','1'];
-  const COLORS = ['#7ff3e8', '#ffd36b', '#c9b3ff', '#9fe7ff'];
-  const spriteCache = new Map();
-  function sprite(text, color, size) {
-    const key = text + '|' + color + '|' + size;
-    let s = spriteCache.get(key);
-    if (s) return s;
-    const pad = Math.ceil(size * 0.9);
-    const c = document.createElement('canvas');
-    const w = Math.ceil(size * 1.6 * (text.length > 1 ? 1 + 0.45 * (text.length - 1) : 1)) + pad * 2, h = Math.ceil(size * 1.6) + pad * 2;
-    c.width = w * dpr; c.height = h * dpr;
-    const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    x.font = `700 ${size}px "Baloo 2", "Segoe UI", system-ui, sans-serif`;
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.shadowColor = color; x.shadowBlur = size * 0.9; x.fillStyle = color;
-    x.fillText(text, w / 2, h / 2); x.fillText(text, w / 2, h / 2);
-    x.shadowBlur = 0; x.fillStyle = '#ffffff'; x.globalAlpha = 0.55; x.fillText(text, w / 2, h / 2);
-    s = { c, w, h }; spriteCache.set(key, s); return s;
+  function glow(px, py, r, rgb, a) {
+    const g = x.createRadialGradient(px, py, 0, px, py, r);
+    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+    x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r);
   }
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const stars = Array.from({ length: 40 }, () => [Math.random() * 720, Math.random() * 820, 1 + Math.random() * 1.4]);
 
-  const N = reduced ? 0 : 34;
-  const glyphs = [];
-  function spawn(g, fresh) {
-    g.text = pick(SYMBOLS); g.color = pick(COLORS);
-    g.r = fresh ? rnd(0.08, 0.46) : rnd(0.40, 0.50);     // radius, fraction of stage width
-    g.a = rnd(0, Math.PI * 2);                             // angle
-    g.spin = rnd(0.10, 0.22) * (Math.random() < 0.85 ? 1 : -1);  // rad/s
-    g.inward = rnd(0.010, 0.020);                           // fraction of W per second
-    g.size = rnd(0.022, 0.046);                             // fraction of W
-    g.life = 0; g.ttl = rnd(7, 13); g.swapAt = rnd(2, 5);
-    g.wob = rnd(0, Math.PI * 2);
-  }
-  for (let i = 0; i < N; i++) { const g = {}; spawn(g, true); g.life = rnd(0, g.ttl); glyphs.push(g); }
-
-  // binary rain in the top-right corner
-  const rain = [];
-  if (!reduced) for (let i = 0; i < 7; i++) rain.push({ x: rnd(0.66, 0.97), y: rnd(-0.1, 0.25), v: rnd(0.012, 0.022), bits: Array.from({ length: 9 }, () => pick(BINARY)), t: rnd(0, 1) });
-
-  // twinkling stars in the sky
-  const stars = [];
-  if (!reduced) for (let i = 0; i < 46; i++) stars.push({ x: rnd(0.03, 0.97), y: rnd(0.02, 0.55), r: rnd(0.6, 2.2), ph: rnd(0, 6.28), sp: rnd(0.6, 1.8), col: pick(['#ffffff', '#ffe9b0', '#bfe3ff']) });
-
-  // ---- parallax from pointer or device tilt ----
-  let px = 0, py = 0, tx = 0, ty = 0;
-  stage.addEventListener('pointermove', e => {
-    const r = stage.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-  });
-  stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
-  addEventListener('deviceorientation', e => {
-    if (e.gamma == null) return;
-    tx = Math.max(-1, Math.min(1, e.gamma / 25)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
-  });
-
-  // ---- main loop ----
-  let last = performance.now();
-  function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const cx = L.galaxy[0] * W, cy = L.galaxy[1] * H;
-
-    gx.clearRect(0, 0, W, H);
-    gx.globalCompositeOperation = 'lighter';
-    for (const g of glyphs) {
-      g.life += dt; g.a += g.spin * dt; g.r -= g.inward * dt; g.wob += dt;
-      if (g.life > g.swapAt) { g.text = pick(SYMBOLS); g.swapAt += rnd(2, 5); }
-      if (g.life > g.ttl || g.r < 0.05) { spawn(g, false); continue; }
-      const fade = Math.min(1, g.life / 1.5, (g.ttl - g.life) / 1.5);
-      const rr = g.r * W;
-      const x = cx + Math.cos(g.a) * rr, y = cy + Math.sin(g.a) * rr * 0.62 + Math.sin(g.wob * 0.8) * 3;
-      const size = Math.max(10, g.size * W);
-      const s = sprite(g.text, g.color, Math.round(size));
-      gx.globalAlpha = fade * (0.7 + 0.3 * Math.min(1, g.r / 0.25));
-      gx.drawImage(s.c, x - s.w / 2, y - s.h / 2, s.w, s.h);
-    }
-    for (const c of rain) {
-      c.y += c.v * dt; c.t += dt;
-      if (c.t > 0.35) { c.t = 0; c.bits.pop(); c.bits.unshift(pick(BINARY)); }
-      if (c.y > 0.6) { c.y = -0.12; c.x = rnd(0.62, 0.97); }
-      const size = Math.max(9, 0.016 * W);
-      for (let i = 0; i < c.bits.length; i++) {
-        const s = sprite(c.bits[i], '#8fe6e0', Math.round(size));
-        gx.globalAlpha = 0.5 * (1 - i / c.bits.length);
-        gx.drawImage(s.c, c.x * W - s.w / 2, c.y * H + i * size * 1.25 - s.h / 2, s.w, s.h);
+  function signs(t, front) {
+    let slot = 0;
+    RINGS.forEach(([rad, n, turn], g) => {
+      for (let i = 0; i < n; i++, slot++) {
+        const a = PI2 * (i / n + t / turn), near = Math.sin(a);
+        if ((near > 0) !== front) continue;
+        const d = rad + 9 * Math.sin(i * 2.4 + g), u = d * Math.cos(a), v = d * FLAT * near;
+        const s = 128 / RES * (0.72 + 0.23 * (1 + near)) / 1.18;
+        x.globalAlpha = 0.42 + 0.29 * (1 + near);
+        x.drawImage(pics.signs, slot % 8 * 128, (slot >> 3) * 128, 128, 128,
+          EYE[0] + u * Math.cos(TILT) - v * Math.sin(TILT) - s / 2, EYE[1] + u * Math.sin(TILT) + v * Math.cos(TILT) - s / 2, s, s);
       }
-    }
-    gx.globalAlpha = 1; gx.globalCompositeOperation = 'source-over';
-
-    sx.clearRect(0, 0, W, H);
-    for (const st of stars) {
-      const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now / 1000 * st.sp + st.ph));
-      sx.globalAlpha = a; sx.fillStyle = st.col;
-      sx.beginPath(); sx.arc(st.x * W, st.y * H, st.r, 0, 6.283); sx.fill();
-      if (st.r > 1.6 && a > 0.8) { sx.globalAlpha = a * 0.5; sx.fillRect(st.x * W - st.r * 3, st.y * H - 0.5, st.r * 6, 1); sx.fillRect(st.x * W - 0.5, st.y * H - st.r * 3, 1, st.r * 6); }
-    }
-    sx.globalAlpha = 1;
-
-    px += (tx - px) * Math.min(1, dt * 4); py += (ty - py) * Math.min(1, dt * 4);
-    for (const name in layers) {
-      const d = depth[name] || 0;
-      layers[name].style.transform = `translate(${(-px * d * W).toFixed(1)}px, ${(-py * d * W * 0.6).toFixed(1)}px)`;
-    }
-    requestAnimationFrame(frame);
+    });
+    x.globalAlpha = 1;
   }
-  resize();
-  if (!reduced) requestAnimationFrame(frame);
+  function step(i) {
+    const u = Math.pow(i / 15, 0.72);
+    return [452 + (EYE[0] - 452) * u + 74 * Math.sin(u * Math.PI), 1062 + (EYE[1] + 40 - 1062) * u, u];
+  }
+  const lerp = (a, b, v) => a + (b - a) * v;
+  function steps(t) {
+    for (let i = 15; i >= 0; i--) {
+      const [px, py, u] = step(i), w = 116 * Math.pow(1 - u, 1.35) + 9, d = w * 0.15;
+      x.fillStyle = '#1c5e80'; x.fillRect(px - w / 2, py, w, d * 0.55);
+      x.beginPath(); x.moveTo(px - w / 2, py); x.lineTo(px - w * 0.36, py - d); x.lineTo(px + w * 0.4, py - d); x.lineTo(px + w / 2, py); x.closePath();
+      x.fillStyle = `rgb(${lerp(92, 255, u)},${lerp(196, 227, u)},${lerp(224, 160, u)})`; x.fill();
+      x.lineWidth = 1 + w * 0.018; x.strokeStyle = `rgba(255,255,255,${0.55 + 0.45 * Math.sin(t * PI2 / 3 - i * 0.55)})`; x.stroke();
+    }
+  }
+
+  // ---- Oren, feet at 0,0 ----
+  const pen = (w, c) => { x.lineWidth = w; x.strokeStyle = c; x.lineCap = x.lineJoin = 'round'; x.stroke(); };
+  function oren(t, air) {
+    const mix = (a, b) => a + (b - a) * air;
+    const wind = 7 * Math.sin(t * PI2 / 3), gust = 7 * Math.sin(t * PI2 / 3 + 1.4);
+    for (const [dx, dy, w, c] of [[0, 0, 21, '#ffc777'], [-1.5, 3, 17, '#b4541e']]) {
+      x.beginPath(); x.moveTo(-16 + dx, -40 + dy);
+      x.bezierCurveTo(-74 + dx, -22 + dy, -92 + dx, -78 + wind * 0.4 + dy, -70 + dx, -118 + wind + dy); pen(w, c);
+    }
+    for (const r of [false, true]) {
+      const px = r ? 17 : -19, fx = px + mix(r ? 5 : -4, r ? 17 : -15), fy = mix(-6, r ? -24 : 8);
+      x.beginPath(); x.moveTo(px, -52); x.lineTo(fx, fy); pen(23, '#6e2e18');
+      x.beginPath(); x.ellipse(fx + (r ? 2 : -2), fy + 2, 17, 7.5, 0, 0, PI2); x.fillStyle = '#b4541e'; x.fill();
+    }
+    x.beginPath(); x.moveTo(-30, -152);
+    x.bezierCurveTo(mix(-46, -58), -110, mix(-50, -86), -70, mix(-47, -104), mix(-30, -8) + wind * air);
+    x.bezierCurveTo(mix(-20, -78), mix(-18, 14), mix(14, -58), mix(-22, 8), mix(48, -44), mix(-34, 20) + wind * 0.5);
+    x.bezierCurveTo(mix(84, -34), mix(-44, 12) + gust, mix(116, -20), mix(-36, 34) + wind, mix(146, -8), mix(-58, 26) + gust);
+    x.bezierCurveTo(mix(104, 26), mix(-84, -30) + wind * 0.6, mix(62, 44), -104, 32, -152);
+    x.closePath(); pen(5, '#ffa36b');
+    let g = x.createLinearGradient(40, -150, -20, -20); g.addColorStop(0, '#d9443c'); g.addColorStop(1, '#6b1626');
+    x.fillStyle = g; x.fill();
+    for (const [px, bend] of [[-14, -26], [8, 14], [22, 62]]) {
+      const to = mix(bend, bend * 0.5 - 46);
+      x.beginPath(); x.moveTo(px, -140); x.quadraticCurveTo(px + (to - px) * 0.3, -90, to, -34 + wind * 0.4); pen(3.5, 'rgba(74,13,28,.47)');
+    }
+    x.beginPath(); x.moveTo(-47, -190);
+    x.bezierCurveTo(-50, -212, -51, -232, -45, -252); x.bezierCurveTo(-34, -246, -24, -236, -17, -228);
+    x.quadraticCurveTo(0, -233, 17, -228);
+    x.bezierCurveTo(24, -236, 34, -246, 45, -252); x.bezierCurveTo(51, -232, 50, -212, 47, -190);
+    x.bezierCurveTo(44, -156, 22, -146, 0, -146); x.bezierCurveTo(-22, -146, -44, -156, -47, -190);
+    x.closePath(); pen(5, '#ffc777');
+    g = x.createLinearGradient(20, -250, -12, -146); g.addColorStop(0, '#e88436'); g.addColorStop(1, '#8a3a1a');
+    x.fillStyle = g; x.fill();
+    for (const [px, py, d] of [[0, -224, 30], [-15, -219, 22], [15, -219, 22]]) {
+      x.beginPath(); x.moveTo(px, py); x.lineTo(px * 0.9, py + d); pen(6.5, '#7a3216');
+    }
+    for (const [dy, w, c] of [[0, 15, '#8e1f2c'], [-3, 8, '#e2504a']]) {
+      x.beginPath(); x.moveTo(-36, -158 + dy); x.quadraticCurveTo(0, -138 + dy, 36, -158 + dy); pen(w, c);
+    }
+  }
+  const at = i => { const [px, py, u] = step(i); return [px, py, 0.10 + 1.06 * Math.pow(1 - u, 1.15)]; };
+  const STOPS = [[262, 1126, 1.16], at(3), at(8), [EYE[0], EYE[1] + 22, 0.06]], TIMES = [0.14, 0.44, 0.70, 1];
+  function leapOren(t, leap) {
+    let [px, py, size] = STOPS[0], air = 0, sq = 1;
+    if (leap > 0 && leap <= TIMES[0]) sq = 1 - 0.13 * Math.sin(leap / TIMES[0] * Math.PI / 2);
+    else if (leap > TIMES[0]) {
+      const n = leap <= TIMES[1] ? 0 : leap <= TIMES[2] ? 1 : 2, v = Math.min(1, (leap - TIMES[n]) / (TIMES[n + 1] - TIMES[n]));
+      const a = STOPS[n], b = STOPS[n + 1]; air = Math.sin(v * Math.PI);
+      px = lerp(a[0], b[0], v); py = lerp(a[1], b[1], v) - 150 * a[2] * air; size = lerp(a[2], b[2], v);
+      if (n) air = Math.max(air, 0.45);
+    }
+    x.save(); x.translate(px, py); x.scale(size * (2 - sq), size * sq); x.rotate(0.13 * air); oren(t + leap * 2, air); x.restore();
+  }
+
+  // ---- warp speed: star streaks and signs rushing out of the galaxy ----
+  const flying = Array.from({ length: 130 }, (_, i) => [i * 2.39996 + Math.random() * 0.5, 46 + 150 * Math.random(), Math.random()]);
+  const HUES = ['255,230,166', '255,201,104', '189,243,255', '127,220,245'];
+  function warpSpeed(w) {
+    const dark = Math.min(1, w / 0.38), seen = Math.min(1, w * 5), travel = 0.25 * w + 1.9 * w * w;
+    const g = x.createRadialGradient(EYE[0], EYE[1], 0, EYE[0], EYE[1], 960);
+    g.addColorStop(0, `rgba(20,58,112,${dark})`); g.addColorStop(0.4, `rgba(9,24,62,${dark})`); g.addColorStop(1, `rgba(4,8,28,${dark})`);
+    x.fillStyle = g; x.fillRect(0, 0, 720, 1280);
+    x.lineCap = 'round';
+    flying.forEach(([a, d, from], i) => {
+      const ux = Math.cos(a) * d, uy = Math.sin(a) * d;
+      if (i < 90) {
+        const f = (from + travel * 1.3) % 1, z = 1 - 0.95 * f, z2 = z + 0.03 + 0.75 * w * z;
+        x.beginPath(); x.moveTo(EYE[0] + ux / z, EYE[1] + uy / z); x.lineTo(EYE[0] + ux / z2, EYE[1] + uy / z2);
+        x.lineWidth = Math.min(7, 1.3 / z); x.strokeStyle = `rgba(${HUES[i % 4]},${seen * Math.min(1, f * 2.5) * 0.75})`; x.stroke();
+        return;
+      }
+      const f = (from + travel) % 1, slot = i * 7 % 48;
+      for (let n = 2; n >= 0; n--) {
+        const z = 1 - 0.95 * f + n * 0.05 * (1.2 - f) * (0.4 + w), s = Math.min(5, 0.42 / z) * 190;
+        x.globalAlpha = seen * Math.min(1, f * 3) * [1, 0.34, 0.16][n];
+        x.drawImage(pics.signs, slot % 8 * 128, (slot >> 3) * 128, 128, 128, EYE[0] + ux / z - s / 2, EYE[1] + uy / z - s / 2, s, s);
+      }
+      x.globalAlpha = 1;
+    });
+  }
+
+  let leapFrom = -1;
+  const FLIGHT = 2.4, JUMP = 0.42, BACK = 0.8; // seconds; share of it spent jumping; seconds to return
+  function scene(t, jump, heart) {
+    x.drawImage(pics.sky, 0, 0, 720, 1280);
+    x.fillStyle = '#e9f3ff';
+    stars.forEach(([px, py, r], i) => { x.globalAlpha = 0.5 + 0.35 * Math.sin(t * PI2 / (i % 2 ? 6 : 4) + i); x.beginPath(); x.arc(px, py, r, 0, PI2); x.fill(); });
+    x.globalAlpha = 1;
+    x.save(); x.translate(EYE[0], EYE[1]); x.rotate(TILT); x.scale(1, FLAT); x.rotate(PI2 * t / 80); x.drawImage(pics.disc, -480, -480, 960, 960); x.restore();
+    signs(t, false);
+    glow(EYE[0], EYE[1], 150, '255,196,107', 0.95 * heart); glow(EYE[0], EYE[1], 62, '255,251,234', heart);
+    signs(t, true);
+    x.drawImage(pics.land, 0, 0, 720, 1280);
+    steps(t);
+    if (jump < 1) leapOren(t, jump);
+  }
+  function draw(t) {
+    const k = cv.width / 720; x.setTransform(k, 0, 0, k, 0, 0);
+    const since = leapFrom < 0 ? 99 : t - leapFrom, leap = since < FLIGHT ? since / FLIGHT : 0;
+    const w = Math.max(0, (leap - JUMP) / (1 - JUMP));
+    if (w < 0.5) {
+      x.save();
+      if (w > 0) { const z = 1 + 26 * w * w; x.translate(EYE[0], EYE[1]); x.scale(z, z); x.translate(-EYE[0], -EYE[1]); }
+      scene(t, w > 0 ? 1 : leap / JUMP, 1 - Math.min(0.5, w * 3));
+      x.restore();
+    }
+    if (w > 0) warpSpeed(w);
+    else if (since < FLIGHT + BACK) { // back on the cliff
+      x.fillStyle = `rgba(4,8,28,${1 - (since - FLIGHT) / BACK})`; if (since >= FLIGHT) x.fillRect(0, 0, 720, 1280);
+    }
+  }
+
+  let last = 0, now = 1;
+  function frame(ms) {
+    requestAnimationFrame(frame);
+    if (ms - last < 31) return; // 30 pictures a second are enough
+    last = ms; now = ms / 1000 + 1; draw(now);
+  }
+  addEventListener('resize', () => { resize(); if (pics.signs && pics.land && pics.disc && pics.sky) draw(now); });
+  Promise.all(['sky', 'land', 'disc', 'signs'].map(load)).then(() => {
+    resize(); draw(now);
+    if (still) return;
+    cv.addEventListener('click', () => { if (leapFrom < 0 || now - leapFrom > FLIGHT + BACK) leapFrom = now; });
+    requestAnimationFrame(frame);
+  });
 })();
 </script>
 </body>
