@@ -919,8 +919,12 @@ function eventCard(ev, mine) {
   status.append(top, el('p', statusHelp[ev.status], 'sub'), acts);
   card.append(status, msg);
   const settings = el('details', null, 'settings');
-  settings.appendChild(el('summary', 'Seri, edisi dan bendera'));
+  settings.appendChild(el('summary', 'Nama, seri, edisi dan bendera'));
   card.appendChild(settings);
+  settings.appendChild(renameSection(ev));
+  const copy = el('details', null, 'settings');
+  copy.append(el('summary', 'Salin event ini'), copySection(ev, mine));
+  card.appendChild(copy);
   const skeddo = el('section', null, 'batch');
   skeddo.appendChild(el('h3', 'Tautan Skeddo', 'ptitle'));
 
@@ -998,13 +1002,88 @@ function eventCard(ev, mine) {
 
   card.appendChild(el('h3', 'Sesi'));
 
-  if (!mine.length) card.appendChild(el('p', 'Belum ada sesi. Sesi pertama dan soalnya dibuat oleh pengembang (lomba_seed.sql); sesudah itu bisa disalin di sini.', 'sub'));
+  if (!mine.length) card.appendChild(el('p', 'Belum ada sesi. Cara termudah: pakai “Salin event ini” di event lain, soalnya ikut tersalin.', 'sub'));
   for (const b of mine) card.appendChild(batchCard(b));
   skeddo.appendChild(skeddoLinksSection(ev, mine));
   card.appendChild(skeddo);
   card.appendChild(sponsorSection(ev));
   card.appendChild(wrapSection(ev, mine));
   return fold;
+}
+
+// ── Ubah nama & salin event (supabase/lomba_events_privacy.sql) ─────────────
+
+function renameSection(ev) {
+  const box = el('div');
+  const g = el('div', null, 'grid3');
+  const fName = field(g, 'Nama event', el('input', null, null, { value: ev.name ?? '' }));
+  const fHost = field(g, 'Penyelenggara (host)', el('input', null, null, { value: ev.host ?? '' }));
+  const fOrg = field(g, 'Pelaksana (organizer)', el('input', null, null, { value: ev.organizer ?? '' }));
+  const row = el('div', null, 'row');
+  const msg = el('span', null, 'msg');
+  row.append(btn('Simpan nama', 'ghost', async () => {
+    if (!fName.value.trim()) return say(msg, 'Nama event tidak boleh kosong.', false);
+    try {
+      await rpc('lomba_admin_rename_event', { p_event: ev.id, p_name: fName.value,
+        p_host: fHost.value, p_organizer: fOrg.value });
+      say(msg, `Disimpan ${stamp()}`, true);
+      await loadAll();
+    } catch (e) { say(msg, errText(e), false); }
+  }), msg);
+  box.append(g, row, el('p', `Alamat halaman tetap /lomba/${ev.slug}/.`, 'sub'));
+  return box;
+}
+
+const slugOf = v => v.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+const copyErrors = { bad_slug: 'Alamat halaman hanya boleh huruf kecil, angka, dan tanda hubung.',
+  bad_code: 'Awalan kode hanya boleh huruf, angka, dan tanda hubung (2–21 karakter).' };
+
+/** Sabtu berikutnya 09.30 WIB, untuk isian datetime-local. */
+function nextSaturday() {
+  const d = new Date(Date.now() + WIB);
+  d.setUTCDate(d.getUTCDate() + ((6 - d.getUTCDay() + 7) % 7 || 7));
+  return d.toISOString().slice(0, 10) + 'T09:30';
+}
+
+function copySection(ev, mine) {
+  const box = el('div');
+  const ul = el('ul', null, 'sub');
+  ul.style.paddingLeft = '18px';
+  for (const t of [
+    `Membuat event baru (Draft) dengan ${mine.length} sesi yang sama: soal, pengaturan, seri, bendera, sponsor.`,
+    'Yang tidak ikut: peserta, daftar nomor & PIN, hasil, tautan Skeddo. Sesi Skeddo perlu “Kunci link” lagi.',
+    'Jarak antar-sesi tetap sama, dihitung dari jam sesi pertama yang Anda isi.',
+  ]) ul.appendChild(el('li', t));
+  const g = el('div', null, 'grid2');
+  const fName = field(g, 'Nama event baru', el('input', null, null, { placeholder: 'Lomba Matematika Lombok Tengah 2027' }));
+  const fSlug = field(g, 'Alamat halaman (/lomba/…/)', el('input', null, null, { placeholder: 'lombok-tengah-2027' }));
+  const fCode = field(g, 'Awalan kode sesi (menjadi KODE-1, KODE-2, …)', el('input', null, null, { placeholder: 'mis. LTG27' }));
+  const fStart = field(g, 'Sesi pertama mulai (WIB)', el('input', null, null, { type: 'datetime-local', value: nextSaturday() }));
+  // Alamat mengikuti nama sampai staf mengetiknya sendiri.
+  let typed = false;
+  fSlug.oninput = () => { typed = true; };
+  fName.oninput = () => { if (!typed) fSlug.value = slugOf(fName.value); };
+  const row = el('div', null, 'row');
+  row.style.marginTop = '8px';
+  const msg = el('span', null, 'msg');
+  row.append(btn('Buat salinan event', 'gold', async () => {
+    const slug = fSlug.value.trim().toLowerCase(), code = fCode.value.trim().toUpperCase();
+    if (!fName.value.trim() || !slug || !code || !fStart.value) return say(msg, 'Isi keempat kolom dulu.', false);
+    if (S.events.some(o => o.slug === slug)) return say(msg, `Alamat ${slug} sudah dipakai event lain.`, false);
+    const clash = mine.map((_, i) => `${code}-${i + 1}`)
+      .find(k => S.batches.some(o => String(o.code).toUpperCase() === k));
+    if (clash) return say(msg, `Kode ${clash} sudah dipakai. Pilih awalan lain.`, false);
+    try {
+      await rpc('lomba_admin_copy_event', { p_from: ev.id, p_slug: slug, p_name: fName.value,
+        p_prefix: code, p_start: fromLocalInput(fStart.value) });
+      await loadAll();
+      const made = S.events.find(o => o.slug === slug);
+      const card = made && $('event-' + made.id);
+      if (card) { card.open = true; card.scrollIntoView({ block: 'start' }); }
+    } catch (e) { const t = errText(e); say(msg, copyErrors[t] ?? t, false); }
+  }), msg);
+  box.append(ul, g, row, el('p', 'Halaman publik /lomba/…/ untuk event baru dibuat terpisah oleh pengembang. Arena dan tautan ikut lomba langsung bisa dipakai.', 'sub'));
+  return box;
 }
 
 // ── Akhiri & Riwayat (supabase/lomba_history.sql, docs/LOMBA_ADMIN.md §8) ───
