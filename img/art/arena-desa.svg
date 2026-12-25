@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 500" preserveAspectRatio="none">
+<!-- Desa Ceria, kelas-1-6.html: dc-backdrop, disusun ulang untuk layar lebar -->
+<style>svg{--sun:#FFDC80;--cloud:#FFF9E7;--hill:#559198;--ridge:#45838B;--deep:#469765;--grass:#96CC71;--paddy:#68B075;--high:#B9DE76}</style>
+<defs>
+<g id="dc-hut">
+  <rect x="8" y="26" width="54" height="29" rx="2" fill="#8b5340"/><path d="M8 30H60V49H8Z" fill="#ffdd99"/>
+  <path d="M14 34h12v11H14zm29 1h10v17H43Z" fill="#674a42"/>
+  <path d="M-2 31Q9 25 14 8H54Q57 22 70 31L66 34H1Z" fill="#9d4837"/>
+  <path d="M-2 28Q9 23 14 7H54Q57 22 70 28Z" fill="#ed7350"/><path d="M14 6h40" stroke="#9c4936" stroke-width="4" stroke-linecap="round"/>
+  <path d="M9 55v6m47-6v6" stroke="#633d30" stroke-width="4"/>
+ </g>
+ <g id="dc-tree">
+  <path d="M0 1v25" stroke="#895334" stroke-width="6" stroke-linecap="round"/>
+  <path d="M0-30C26-31 26 16 0 15S-27-26 0-30" fill="#16795c"/>
+  <ellipse cx="-5" cy="-11" rx="13" ry="19" fill="#36a563"/>
+  <circle cx="-10" cy="-13" r="4.5" fill="#ffb333"/><circle cx="8" cy="-4" r="4" fill="#ff9838"/><circle cx="-4" cy="4" r="3" fill="#ffc246"/>
+ </g>
+</defs>
+<g transform="translate(141 4) scale(2.75)">
+  <circle cx="259" cy="54" r="33" fill="var(--sun)"/><circle cx="259" cy="54" r="40" fill="none" stroke="#fff4cd" stroke-width="4" opacity=".56"/>
+</g>
+<g transform="translate(0 25) scale(5.34 2.35)">
+  <path d="M-4 48V35Q17 9 37 30Q60 25 65 41Q80 39 82 48ZM262 69Q268 57 282 58Q286 37 306 43Q329 15 351 46Q363 42 368 54V69Z" fill="var(--cloud)"/>
+</g>
+<g transform="translate(-16 -100) scale(4.5 3.9)">
+  <g transform="translate(-69 0)"><path d="M96 129Q165 78 197 35L215 33Q249 79 331 128Z" fill="var(--hill)"/>
+  <path d="M206 40Q247 81 317 124L229 120Z" fill="var(--ridge)"/>
+  <path d="M159 78Q183 53 197 35L215 33Q230 54 250 73L220 59L218 73L199 53L188 69L187 58Z" fill="#b7d8c7"/>
+</g></g>
+<g transform="translate(0 80) scale(5.34 2.35)">
+<path d="M0 117Q40 63 101 99T202 110Q255 71 303 100Q338 88 361 81V180H0Z" fill="var(--deep)"/>
+  <path d="M0 115Q57 90 126 120Q178 141 259 114T360 101V201H0Z" fill="var(--grass)"/>
+  <path d="M0 140Q88 118 151 151T361 113V205H0Z" fill="var(--paddy)"/>
+  <path d="M0 151Q62 122 171 157Q252 176 360 134V205H0Z" fill="var(--high)"/>
+  <path d="M0 171Q83 134 155 169T360 153V207H0Z" fill="var(--grass)"/>
+  <path d="M0 182Q102 150 169 179T360 167V207H0Z" fill="var(--deep)"/>
+</g>
+<g transform="translate(50 70) scale(2.7)">
+  <path d="M73 26q6-4 12 3 4-9 12-7m6-9q6-2 10 3 3-6 9-5" stroke="#3b6b77" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+</g>
+<use href="#dc-tree" transform="translate(28 324) scale(2.6)"/>
+<use href="#dc-tree" transform="translate(527 395) scale(2)"/>
+<use href="#dc-hut" transform="translate(586 307) scale(1.9)"/>
+<use href="#dc-tree" transform="translate(751 342) scale(2.8)"/>
+<use href="#dc-tree" transform="translate(825 368) scale(1.55)"/>
+<use href="#dc-hut" transform="translate(1160 333) scale(1.4)"/>
+<use href="#dc-tree" transform="translate(1284 354) scale(1.9)"/>
+<use href="#dc-tree" transform="translate(1620 367) scale(1.6)"/>
+<use href="#dc-hut" transform="translate(1671 279) scale(2.2)"/>
+<use href="#dc-tree" transform="translate(1880 320) scale(3.1)"/>
+</svg>

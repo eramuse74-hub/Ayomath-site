@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+<!-- Angkasa Raya, kelas-1-6.html: land6 -->
+<defs>
+<g id="w-star"><path d="M0-9Q.8-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="currentColor"/></g>
+<g id="orbit-stars">
+ <g fill="#FFF6CB"><circle cx="32" cy="19" r="1.6"/><circle cx="76" cy="124" r="1.7"/><circle cx="96" cy="27" r="1.3"/><circle cx="118" cy="181" r="2"/><circle cx="154" cy="55" r="1.8"/><circle cx="191" cy="120" r="1.6"/><circle cx="271" cy="63" r="1.9"/><circle cx="306" cy="18" r="1.4"/><circle cx="296" cy="143" r="2"/><circle cx="324" cy="80" r="1.2"/><circle cx="52" cy="166" r="1.35"/><circle cx="351" cy="182" r="1.5"/><circle cx="153" cy="92" r="1.5"/></g>
+ <g color="#FFF3C0"><use href="#w-star" x="47" y="86"/><use href="#w-star" x="235" y="133"/><use href="#w-star" transform="translate(179 32) scale(.63)"/><use href="#w-star" transform="translate(295 96) scale(.85)"/><use href="#w-star" transform="translate(119 58) scale(.66)"/></g>
+</g>
+<g id="orbit-planet" transform="rotate(-23)">
+ <ellipse rx="77" ry="17" stroke="#F7D6BD" stroke-width="7" fill="none"/>
+ <circle r="46" fill="#E37165"/><path d="M-46 0A46 46 0 0 1 43-16Q49 24 3 32Q-31 30-46 0" fill="#FFAD68"/>
+ <path d="M-37-27Q-10-19 39-25L43-16Q7-8-43-16ZM-46-4Q10 4 46-6V2Q7 11-46 5Z" fill="#FFDB94"/>
+ <path d="M-77 0A77 17 0 0 0 77 0" stroke="#FFF2C6" stroke-width="7" fill="none"/>
+</g>
+<g id="orbit-blue">
+ <circle r="36" fill="#438BCC"/><path d="M-36-1A36 36 0 0 1 30-20Q37 11 4 20Q-19 24-36-1" fill="#78CFDE"/>
+ <path d="M-33-13Q-17-17-14-8Q6-11 5-1Q-12 9-6 17Q-16 23-23 4Q-31 1-34-4ZM11-34Q8-25 22-22Q17-13 26-10L35-6Q31-26 11-34" fill="#8CD58E"/>
+</g>
+<g id="orbit-sat" transform="rotate(22)">
+ <path d="M-60 0H60M0-10V-31" stroke="#BDBEF7" stroke-width="5"/>
+ <g stroke="#A7DBF6" stroke-width="3" fill="#446299" stroke-linejoin="round"><rect x="-57" y="-14" width="36" height="28" rx="3"/><rect x="21" y="-14" width="36" height="28" rx="3"/>
+ <path d="M-39-14V14M-57 0H-21M39-14V14M21 0H57" stroke-width="1.8"/></g>
+ <rect x="-15" y="-19" width="30" height="39" rx="7" fill="#FFCC64"/><path d="M-15-12H15V6H-15" fill="#F4F0ED"/>
+ <circle cy="-31" r="6" fill="#FF7E66"/><circle cy="-3" r="5" fill="#486DA5"/>
+</g>
+</defs>
+<path d="M0 620Q672 56 1920 140V290Q978 138 0 858Z" opacity=".11" fill="#A7DDF9"/>
+<g opacity=".8">
+ <use href="#orbit-stars" transform="translate(0 130) scale(1.95)"/>
+ <use href="#orbit-stars" transform="translate(693 190) scale(1.66)"/>
+ <use href="#orbit-stars" transform="translate(1320 110) scale(1.8)"/>
+ <use href="#orbit-stars" transform="translate(43 485) scale(1.63)"/>
+ <use href="#orbit-stars" transform="translate(598 550) scale(2)"/>
+ <use href="#orbit-stars" transform="translate(1280 495) scale(1.83)"/>
+</g>
+<use href="#orbit-planet" transform="translate(275 408) scale(2.2)"/>
+<use href="#orbit-blue" transform="translate(1175 536) scale(3.3)"/>
+<use href="#orbit-sat" transform="translate(785 478) scale(1.25)"/>
+</svg>
