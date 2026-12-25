@@ -22,188 +22,96 @@
      (seri + edisi, sama besar). Warna edisi = lomba_events.theme.accent.
 
   Semua fakta (tuan rumah, jadwal, kode sesi, durasi) dibaca dari Supabase.
-  Selama baris event masih DRAFT atau belum ada, halaman bilang "belum
-  dibuka" — tidak ada isian kosong atau [PLACEHOLDER] yang tampil.
+
 
   Hadiah, lokasi, kontak panitia → info.json (lihat ../latihan/info.example.json).
   Sponsor → lomba/admin.html (atau sponsors.json + sponsors/ sebagai cadangan).
   ============================================================================
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{--night:#0A1633;--night2:#13244D;--dawn:#F2A541;--gold:#F2C14E;--songket:#B8324A;
-        --accent:#F2A541;--teal:#1F9E8E;
-        --bg:#F7F5EF;--surface:#fff;--text:#1E2440;--muted:#5f6582;
-        --line:rgba(30,36,64,.10);
-        --display:'Baloo 2',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
-  *{box-sizing:border-box}
-  [hidden]{display:none !important}   /* a.btn sets display; hidden must still win */
-  body{margin:0;font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.6}
-  .wrap{max-width:820px;margin:0 auto;padding:0 16px 24px}
+<meta name="theme-color" content="#9EDFF7">
+<link rel="stylesheet" href="../../desa.css">
 
-  /* ── Hero: malam → fajar, Rinjani, garis songket ── */
-  .hero{position:relative;overflow:hidden;color:#F5F1E6;text-align:center;
-        background:linear-gradient(180deg,var(--night) 0%,var(--night2) 45%,#3B2A5C 72%,#E08A4A 100%);
-        padding:44px 16px 0}
-  .hero .rocket{font-size:46px;line-height:1}
-  .hero h1{margin:8px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.05}
-  .hero h1 span{display:block}
-  .hero h1 .l2{color:var(--accent)}
-  .hero h1 .l2:empty{display:none}
-  .hero .tag{margin:12px auto 0;max-width:560px;font-size:17px;color:#E6E9F5}
-  .hero svg{display:block;width:100%;height:auto;margin-top:22px}
-  .songket{height:10px;background:
-      repeating-linear-gradient(45deg,var(--songket) 0 8px,var(--gold) 8px 10px,var(--songket) 10px 18px)}
-  .flag{display:inline-block;width:30px;height:20px;border-radius:3px;vertical-align:middle;
-        background:linear-gradient(#D7262E 50%,#fff 50%);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-
-  .org{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 4px}
-  .org div{background:var(--surface);border:1px solid var(--line);border-radius:14px;
-           padding:10px 16px;font-size:14px;text-align:center;min-width:150px}
-  .org b{display:block;font-size:12px;color:var(--muted);font-weight:700;
-         text-transform:uppercase;letter-spacing:.6px}
-  .card{background:var(--surface);border-radius:20px;padding:22px;margin:16px 0;
-        box-shadow:0 2px 14px rgba(30,36,64,.06)}
-  .sectitle{font-family:var(--display);font-size:24px;font-weight:800;margin:0 0 6px;text-align:center}
-  .subtle{color:var(--muted);text-align:center;margin:0 auto 8px;max-width:560px}
-  ul.pts{margin:8px 0 0;padding-left:20px}
-  ul.pts li{margin:6px 0}
-
-  /* Masuk lomba */
-  .masuk{border:2px solid var(--accent)}
-  .masuk form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
-  .masuk input{font:inherit;font-weight:800;letter-spacing:2px;text-transform:uppercase;
-               padding:12px 14px;border-radius:12px;border:2px solid var(--line);min-width:0;flex:1 1 180px;max-width:260px}
-  button.btn,a.btn{display:inline-block;text-decoration:none;font-weight:800;padding:13px 24px;
-        border-radius:14px;font-size:17px;border:0;font-family:inherit;cursor:pointer}
-  .btn.go{background:var(--night);color:#fff}
-  .btn.ghost{background:transparent;color:var(--night);border:2px solid var(--night)}
-  .btn[aria-disabled=true]{background:#e7e7ee;color:#9a97ab;pointer-events:none}
-
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-  th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-  td.code{font-weight:800;letter-spacing:1px}
-  .rule{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
-  .rule .ic{font-size:22px;line-height:1.2}
-  .rule b{display:block}
-  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
-
-  .sponsors{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:12px}
-  .sp{background:#fff;border:1px solid var(--line);border-radius:16px;
-      display:flex;align-items:center;justify-content:center;padding:14px}
-  .sp img{display:block;max-width:100%;max-height:100%;object-fit:contain}
-  .sp-utama{width:210px;height:104px}
-  .sp-pendukung{width:140px;height:72px}
-  .sp span{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
-  footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 16px 48px}
-  footer a{color:var(--night);font-weight:700}
-  .err{background:rgba(184,50,74,.10);color:#8c1d2f;border-radius:14px;padding:14px 16px;margin:16px 0}
-
-  @media (prefers-color-scheme: dark){
-    :root{--bg:#0d1630;--surface:#142650;--text:#F5F1E6;--muted:#A9B6D6;--line:rgba(255,255,255,.12)}
-    .sp{background:#fff}
-    .btn.go{background:var(--accent);color:var(--night)}
-    .btn.ghost{color:var(--text);border-color:var(--text)}
-    .btn[aria-disabled=true]{background:#22356A;color:#7f8db3}
-    .masuk input{background:#0d1630;color:var(--text)}
-    footer a{color:var(--accent)}
-    .err{background:rgba(242,165,65,.12);color:#FFE29A}
-  }
-</style>
 <script data-goatcounter="https://esumar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
-<section class="hero">
-  <div class="rocket" aria-hidden="true">🚀</div>
-  <h1><span class="l1" id="t1">IOA Math Competition</span><span class="l2" id="t2">Lombok Bangkit</span></h1>
-  <p class="tag"><span class="flag" id="flag" aria-label="Bendera Indonesia"></span> <span id="ev-status">Memuat…</span></p>
-  <!-- Rinjani saat fajar: puncak, punggung bukit, dan laut di kaki gunung. -->
-  <svg viewBox="0 0 800 140" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 120 L120 96 L210 104 L330 58 L400 18 L430 34 L470 26 L560 74 L650 92 L800 84 L800 140 L0 140 Z" fill="#1b2347"/>
-    <path d="M0 128 L160 112 L300 118 L420 100 L560 116 L700 106 L800 112 L800 140 L0 140 Z" fill="#111a38"/>
-    <rect x="0" y="132" width="800" height="8" fill="#0b3d5c"/>
-  </svg>
-</section>
-<div class="songket" aria-hidden="true"></div>
+<body class="event">
 
-<div class="wrap">
+<div class="event-page">
+<header class="scene">
+  <div class="wrap">
+    <nav class="bar">
+      <a class="brand" href="../"><img src="../../img/art/roket.webp" alt="">AyoMath</a>
+      <a class="back" href="../"><span lang="id">← Lomba</span></a>
+
+    </nav>
+    <div class="hero">
+      <div class="copy">
+        <div class="eyebrow"><span class="flag" id="flag" role="img" aria-label="Bendera Indonesia"></span>Lomba matematika</div>
+        <h1><span id="t1">IOA Math Competition</span><span id="t2">Lombok Bangkit</span></h1>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <div class="oren"></div>
+        <div class="flight"><img src="../../img/art/piala.webp" alt=""></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card status" aria-live="polite">
+    <div>
+      <b id="ev-status">Memuat jadwal…</b>
+      <p id="next-step"></p>
+      <div id="alert" role="alert"></div>
+    </div>
+    <a class="btn primary" id="group" href="https://app.skeddo.com/g/b8c44237-39f6-4493-aa6e-f16c536846ac/ayomath">Lihat grup Skeddo ↗</a>
+    <a class="btn" id="skeddo-link" href="#" hidden>Acara di Skeddo ↗</a>
+  </section>
   <div class="org" id="ev-org"></div>
-  <div id="alert"></div>
-
-  <!-- Masuk lomba (docs/LOMBA_ACCESS.md §4). Tampil hanya bila ada sesi resmi
-       yang belum selesai. Game-nya yang memeriksa kode, nomor, dan PIN. -->
-  <div class="card masuk" id="masuk-card" hidden>
-    <div class="sectitle">🎫 Masuk lomba</div>
-    <ul class="pts">
-      <li>Untuk peserta yang sudah memegang <b>kartu peserta</b> dari panitia.</li>
-      <li>Ketik <b>kode sesi</b> dari kartu, lalu tekan Masuk.</li>
-      <li>Di layar berikutnya isi <b>nomor peserta</b> dan <b>PIN</b> dari kartu yang sama.</li>
-    </ul>
-    <form id="masuk-form">
+  <section class="card">
+    <h2 class="heading"><img src="../../img/art/kalender.webp" alt="">Jadwal sesi</h2>
+    <table class="schedule">
+      <thead><tr><th>Kode</th><th>Sesi</th><th>Kelas</th><th>Jadwal (WIB)</th><th>Durasi</th></tr></thead>
+      <tbody id="jadwal"><tr><td colspan="5">Memuat jadwal…</td></tr></tbody>
+    </table>
+    <div class="actions">
+      <a class="btn" id="arena-link" href="arena.html">Lihat arena →</a>
+      <a class="btn" href="../riwayat/">Riwayat lomba →</a>
+    </div>
+  </section>
+  <section class="card" id="masuk-card" hidden>
+    <h2 class="heading"><img src="../../img/art/tiket.webp" alt="">Masuk lomba</h2>
+    <p class="hint">Ketik kode sesi dari kartu peserta. Siapkan nomor peserta dan PIN untuk layar berikutnya.</p>
+    <form class="masuk" id="masuk-form">
       <input id="masuk-kode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KODE SESI" aria-label="Kode sesi">
-      <button class="btn go" type="submit">Masuk ▶</button>
+      <button class="btn primary" type="submit">Masuk</button>
     </form>
-  </div>
-
-  <div class="card">
-    <div class="sectitle">Jadwal Sesi</div>
-    <p class="subtle">Peserta hanya mengerjakan pada sesi yang sudah ditentukan panitia.</p>
-    <div style="overflow-x:auto">
-      <table>
-        <thead>
-          <tr><th>Kode</th><th>Sesi</th><th>Kelas</th><th>Waktu</th><th>Durasi</th></tr>
-        </thead>
-        <tbody id="jadwal"><tr><td colspan="5">Memuat jadwal…</td></tr></tbody>
-      </table>
-    </div>
-    <div class="btns">
-      <a class="btn ghost" href="arena.html">🚀 Tonton arena langsung</a>
-      <a class="btn ghost" id="skeddo-link" href="#" hidden>Event di Skeddo</a>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="sectitle" id="aturan-judul">Aturan Lomba</div>
-    <!-- Bawaan untuk sesi resmi (pintu tiket). info.json "aturan" menggantinya.
-         Ringkasan di layar peserta ada di lib/lomba_screen.dart — samakan bila
-         aturan di sini diubah. -->
+  </section>
+  <section class="card">
+    <h2 id="aturan-judul">Aturan lomba</h2>
     <div id="aturan">
-    <div class="rule"><span class="ic">🎫</span><span><b>Masuk pakai kartu peserta</b>
-      Kode sesi, nomor peserta, dan PIN tertulis di kartu. Tidak ada nama, akun, atau login.</span></div>
-    <div class="rule"><span class="ic">🚀</span><span><b>Semua mulai bersama</b>
-      Tunggu di ruang tunggu sampai hitungan 3-2-1. Waktu dihitung oleh server, bukan oleh komputer.</span></div>
-    <div class="rule"><span class="ic">✏️</span><span><b>Boleh pakai kertas coret-coretan</b>
-      Kertas dikumpulkan kembali setelah sesi selesai.</span></div>
-    <div class="rule"><span class="ic">🚫</span><span><b>Tanpa petunjuk, tanpa mengulang</b>
-      Semua peserta di satu kelas mengerjakan soal yang sama persis.</span></div>
-    <div class="rule"><span class="ic">🔁</span><span><b>Terputus? Panggil panitia</b>
-      Jawaban dan sisa waktu tersimpan di server — lanjut dari soal terakhir.</span></div>
-    <div class="rule"><span class="ic">🏁</span><span><b>Juara diumumkan di akhir sesi</b>
-      Layar peserta tidak menampilkan skor. Penonton bisa mengikuti balapan di arena; peringkat resmi keluar setelah sesi ditutup.</span></div>
+      <div class="rule"><img src="../../img/art/tiket.webp" alt=""><span><b>Gunakan kartu peserta</b>Siapkan kode sesi, nomor peserta, dan PIN. Kamu tidak perlu membuat akun.</span></div>
+      <div class="rule"><img src="../../img/art/roket.webp" alt=""><span><b>Mulai bersama</b>Tunggu hitungan mundur di ruang tunggu. Server menghitung waktu pengerjaan.</span></div>
+      <div class="rule"><img src="../../img/art/catatan.webp" alt=""><span><b>Boleh memakai kertas buram</b>Kumpulkan kembali kertas setelah sesi selesai.</span></div>
+      <div class="rule"><img src="../../img/art/buku-buka.webp" alt=""><span><b>Tanpa petunjuk atau pengulangan</b>Semua peserta di kelas yang sama mendapat soal yang sama.</span></div>
+      <div class="rule"><img src="../../img/art/sinyal.webp" alt=""><span><b>Koneksi terputus?</b>Panggil panitia. Jawaban dan sisa waktu tersimpan. Lanjutkan dari soal terakhir.</span></div>
+      <div class="rule"><img src="../../img/art/piala.webp" alt=""><span><b>Hasil di akhir sesi</b>Layar peserta tidak menampilkan skor. Penonton bisa mengikuti balapan di arena.</span></div>
     </div>
-  </div>
-
-  <!-- Hadiah, lokasi, kontak panitia: info.json "bagian". Kosong = tidak tampil. -->
+  </section>
   <div id="bagian"></div>
-
-  <div id="sponsor-wrap" hidden>
-    <div class="sectitle" style="margin-top:28px">Didukung oleh</div>
+  <section id="sponsor-wrap" hidden>
+    <h2>Didukung oleh</h2>
     <div class="sponsors" id="sponsors"></div>
-  </div>
-
+  </section>
   <footer>
-    <p>Diselenggarakan di atas platform <b>AyoMath</b> ·
-       <a href="https://www.ayomath.com/privacy.html">Kebijakan Privasi</a></p>
-    <p>Yang tercatat: nomor peserta, kelas, asal sekolah, nilai, dan waktu
-       pengerjaan. Nama anak tidak disimpan dan tidak pernah tampil.</p>
+    <a href="https://www.ayomath.com/ayomath/">Tentang AyoMath</a>
+    <a href="https://www.ayomath.com/privacy.html">Kebijakan privasi</a>
+
+    <p>Data yang dicatat meliputi nomor peserta, kelas, sekolah, nilai, dan waktu pengerjaan.
+    Nama anak tidak disimpan atau ditampilkan.</p>
   </footer>
+</main>
 </div>
 
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
 // ── Yang perlu diubah untuk event baru ───────────────────────────────────────
 const CFG = {
   event: 'ioa-lombok-bangkit',             // lomba_events.slug
@@ -214,7 +122,7 @@ const CFG = {
 // Kunci anon memang publik: RLS dan RPC security-definer yang menjaga data.
 const SUPA_URL = 'https://koadqcjejecqpnufkhyx.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtvYWRxY2plamVjcXBudWZraHl4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxMzQ1NDEsImV4cCI6MjA5NTcxMDU0MX0.IQUnBXrGsz1fCRTvUb0f5vI8AKhmASoegvVs09wqbaI';
-const db = createClient(SUPA_URL, SUPA_KEY);
+let db;
 
 const $ = (id) => document.getElementById(id);
 
@@ -224,22 +132,6 @@ function cell(tag, text, cls) {
   el.textContent = text ?? '';
   if (cls) el.className = cls;
   return el;
-}
-
-const jam = (iso) => new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-const tanggal = (iso) => new Date(iso).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
-function warn(msg) {
-  const box = document.createElement('div');
-  box.className = 'err';
-  box.textContent = msg;
-  $('alert').replaceChildren(box);
-}
-
-function emptyRow(text) {
-  const tr = document.createElement('tr');
-  const td = cell('td', text); td.colSpan = 5; tr.appendChild(td);
-  return tr;
 }
 
 function applyFlag(f) {
@@ -253,95 +145,135 @@ function applyFlag(f) {
   }
 }
 
-async function main() {
-  // Draft tidak terbaca oleh anon (policy lomba_events_read), jadi selama
-  // event belum dipublikasikan halaman ini hanya bilang "belum dibuka".
-  const { data: ev, error: evErr } = await db
-    .from('lomba_events').select('*').eq('slug', CFG.event).maybeSingle();
+const zone = 'Asia/Jakarta';
+function dateWIB(iso, withTime = false) {
+  return new Date(iso).toLocaleString('id-ID', {
+    timeZone: zone, day: 'numeric', month: 'long', year: 'numeric',
+    ...(withTime ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } : {})
+  }) + (withTime ? ' WIB' : '');
+}
 
-  if (evErr || !ev) {
-    $('ev-status').textContent = 'Halaman lomba belum dibuka';
-    warn('Jadwal dan aturan lengkap akan tampil di sini setelah panitia ' +
-         'mengumumkannya. Silakan cek kembali nanti.');
-    $('jadwal').replaceChildren(emptyRow('Jadwal belum diumumkan.'));
-    return;
-  }
+// Both practice and official sessions have a [start, end) window.
+// Only official sessions can admit participants to an early lobby.
+function phase(b, ev, now) {
+  if (ev.status === 'closed' || now >= Date.parse(b.ends_at)) return 'closed';
+  if (now < Date.parse(b.is_practice ? b.starts_at : b.lobby_opens_at || b.starts_at)) return 'future';
+  if (b.is_practice && b.practice_closed) return 'paused';
+  return 'open';
+}
+function stateText(b, state) {
+  if (state === 'closed') return Date.parse(b.ends_at) > Date.now()
+    ? 'Sudah ditutup' : 'Sudah ditutup pada ' + dateWIB(b.ends_at);
+  if (state === 'paused') return 'Latihan ditutup sementara selama lomba';
+  if (state === 'future') return 'Akan dibuka pada ' +
+    dateWIB(b.is_practice ? b.starts_at : b.lobby_opens_at || b.starts_at, true);
+  return 'Buka sekarang sampai ' + dateWIB(b.ends_at, true);
+}
+function byPriority(a, b) {
+  const order = {open: 0, future: 1, paused: 2, closed: 3};
+  return order[a.state] - order[b.state] || (a.state === 'closed'
+    ? Date.parse(b.b.ends_at) - Date.parse(a.b.ends_at)
+    : Date.parse(a.b.starts_at) - Date.parse(b.b.starts_at));
+}
 
-  if (ev.series) {
-    $('t1').textContent = ev.series;
-    $('t2').textContent = ev.edition ?? '';
-  } else {
-    $('t1').textContent = ev.name;
-    $('t2').textContent = ev.edition ?? '';
-  }
-  document.title = [ev.series, ev.edition].filter(Boolean).join(' · ') || ev.name;
-  const acc = ev.theme?.accent;
-  if (typeof acc === 'string' && /^#[0-9a-f]{6}$/i.test(acc))
-    document.documentElement.style.setProperty('--accent', acc);
-  applyFlag(ev.theme?.flag);
-  if (ev.skeddo_url && /^https:\/\//i.test(ev.skeddo_url)) {
-    $('skeddo-link').href = ev.skeddo_url;
-    $('skeddo-link').hidden = false;
-  }
 
-  const org = $('ev-org');
-  org.replaceChildren();
-  for (const [label, value] of [
-    ['Penyelenggara', ev.organizer], ['Tuan rumah', ev.host], ['Platform', 'AyoMath'],
-  ]) {
-    if (!value) continue;
-    const d = document.createElement('div');
-    d.appendChild(cell('b', label));
-    d.appendChild(cell('span', value));
-    org.appendChild(d);
-  }
+function emptyRow(msg) {
+  const tr = document.createElement('tr');
+  const td = cell('td', msg);
+  td.colSpan = 5;
+  tr.append(td);
+  $('jadwal').replaceChildren(tr);
+}
 
-  const { data: batches } = await db
-    .from('lomba_batches_public').select('*')
-    .eq('event_slug', CFG.event).order('starts_at');
-
-  const now = new Date();
-  const rows = batches ?? [];
-  const official = rows.filter(b => !b.is_practice);
-  const live = official.filter(b =>
-    new Date(b.lobby_opens_at ?? b.starts_at) <= now && now < new Date(b.ends_at));
-  const next = official.find(b => new Date(b.starts_at) > now);
-  const upcoming = official.filter(b => new Date(b.ends_at) > now);
-
-  $('ev-status').textContent =
-    ev.status === 'closed' ? 'Lomba sudah selesai — terima kasih!'
-    : live.length ? 'Sesi sedang berlangsung'
-    : next ? `Sesi berikutnya: ${tanggal(next.starts_at)}, pukul ${jam(next.starts_at)}`
-    : official.length ? 'Semua sesi sudah selesai'
-    : 'Jadwal segera diumumkan';
+function render(ev, rows, failed = false) {
+  const now = Date.now();
+  const items = rows.map(b => ({b,state:phase(b,ev,now)})).sort(byPriority);
+  const first = items[0];
+  const state = first?.state || (ev?.status === 'closed' ? 'closed' : 'empty');
+  const active = state === 'open' || state === 'future';
+  const message = failed ? 'Jadwal tidak dapat dimuat.'
+    : first ? first.b.code + ' · ' + stateText(first.b,state)
+    : state === 'closed' ? 'Lomba sudah ditutup.' : 'Belum ada sesi terjadwal.';
+  $('ev-status').textContent = message;
+  $('next-step').textContent = failed ? 'Periksa koneksi dan muat ulang halaman.'
+    : state === 'closed' ? 'Belum ada sesi baru. Lihat riwayat atau pantau jadwal di Skeddo.'
+    : state === 'future' ? 'Kembali saat sesi dibuka.'
+    : state === 'paused' ? 'Cek lagi setelah lomba selesai.'
+    : state === 'open' ? (first.b.is_practice ? 'Buka acara latihan di Skeddo.' : 'Gunakan kode sesi dari kartu peserta.')
+    : 'Pantau jadwal berikutnya di grup AyoMath di Skeddo.';
+  $('group').hidden = active && !first.b.is_practice;
+  $('arena-link').textContent = active ? 'Tonton arena →' : 'Lihat arena →';
+  const link = $('skeddo-link');
+  link.hidden = !active || !/^https:\/\//i.test(ev?.skeddo_url);
+  if (!link.hidden) link.href = ev.skeddo_url;
 
   const tbody = $('jadwal');
   tbody.replaceChildren();
-  if (!rows.length) tbody.appendChild(emptyRow('Jadwal belum diumumkan.'));
-  for (const b of rows) {
+  if (!items.length) emptyRow(failed ? 'Coba muat ulang halaman.' : 'Belum ada jadwal baru.');
+  for (const {b,state} of items) {
     const tr = document.createElement('tr');
-    tr.appendChild(cell('td', b.code, 'code'));
-    tr.appendChild(cell('td', b.label));
-    tr.appendChild(cell('td', b.kelas_min === b.kelas_max ? `${b.kelas_min}` : `${b.kelas_min}–${b.kelas_max}`));
-    const t1 = new Date(b.starts_at), t2 = new Date(b.ends_at);
-    tr.appendChild(cell('td', b.is_practice
-      ? 'Latihan (lewat Skeddo)'
-      : t1.toDateString() === t2.toDateString()
-      ? `${tanggal(b.starts_at)}, ${jam(b.starts_at)}–${jam(b.ends_at)}`
-      : `${tanggal(b.starts_at)} ${jam(b.starts_at)} – ${tanggal(b.ends_at)} ${jam(b.ends_at)}`));
-    const menit = Object.values(b.durations ?? {}).map(d => Math.round(d / 60));
-    const min = Math.min(...menit), max = Math.max(...menit);
-    tr.appendChild(cell('td', menit.length ? (min === max ? `${min} menit` : `${min}–${max} menit`) : '—'));
-    tbody.appendChild(tr);
+    const grades = b.kelas_min === b.kelas_max ? b.kelas_min : b.kelas_min + '–' + b.kelas_max;
+    const minutes = Object.values(b.durations ?? {}).map(d => Math.round(d / 60));
+    const min = Math.min(...minutes), max = Math.max(...minutes);
+    const duration = minutes.length ? (min === max ? min : min + '–' + max) + ' menit' : '—';
+    const time = document.createElement('td');
+    const title = {closed:'Sudah ditutup', open:'Buka sekarang', future:'Akan dibuka', paused:'Ditutup sementara'};
+    time.append(cell('span',title[state],'pill'));
+    time.firstChild.classList.add(state);
+    const end = dateWIB(b.ends_at,true);
+    const start = dateWIB(b.starts_at,true);
+    const sameDay = dateWIB(b.starts_at) === dateWIB(b.ends_at);
+    const endTime = new Date(b.ends_at).toLocaleTimeString('id-ID',
+      { timeZone:zone, hour:'2-digit', minute:'2-digit' });
+    time.append(cell('small',sameDay ? start.replace(' WIB','–' + endTime + ' WIB') : start + ' – ' + end));
+    if (!b.is_practice && Date.parse(b.lobby_opens_at) < Date.parse(b.starts_at))
+      time.append(cell('small','Ruang tunggu · ' + dateWIB(b.lobby_opens_at,true)));
+    tr.append(cell('td',b.code,'code'),cell('td',b.label),cell('td',grades),time,cell('td',duration));
+    Array.from(tr.cells).forEach((td,i) => { td.dataset.label = tbody.closest('table').tHead.rows[0].cells[i].textContent; });
+    tbody.append(tr);
   }
-
-  // Kotak Masuk lomba: hanya bila ada sesi resmi yang belum selesai. Kode
-  // terisi sendiri bila tepat satu sesi sedang/akan berlangsung.
-  if (upcoming.length && ev.status !== 'closed') {
-    $('masuk-card').hidden = false;
-    const only = live.length === 1 ? live[0] : (!live.length && upcoming.length === 1 ? upcoming[0] : null);
-    if (only) $('masuk-kode').value = only.code;
+  const official = items.filter(o => !o.b.is_practice && (o.state === 'open' || o.state === 'future'));
+  const live = official.filter(o => o.state === 'open');
+  $('masuk-card').hidden = !official.length;
+  const only = live.length === 1 ? live[0] : official.length === 1 ? official[0] : null;
+  const input = $('masuk-kode');
+  if (!input.value || input.value === input.defaultValue) input.defaultValue = input.value = only?.b.code || '';
+}
+async function main() {
+  const {data:ev,error} = await db.from('lomba_events').select('*').eq('slug', CFG.event).maybeSingle();
+  if (error) throw error;
+  if (!ev) { render(null,[]); return; }
+  $('t1').textContent = ev.series || ev.name;
+  $('t2').textContent = ev.edition || '';
+  document.title = [ev.series, ev.edition].filter(Boolean).join(' · ') || ev.name;
+  const accent = ev.theme?.accent;
+  if (/^#[0-9a-f]{6}$/i.test(accent)) document.documentElement.style.setProperty('--accent',accent);
+  applyFlag(ev.theme?.flag);
+  const org = $('ev-org');
+  org.replaceChildren();
+  for (const [label,value] of [['Penyelenggara',ev.organizer],['Tuan rumah',ev.host],['Platform','AyoMath']]) {
+    if (!value) continue;
+    const d = document.createElement('div');
+    d.append(cell('b',label),cell('span',value));
+    org.append(d);
   }
+  const {data:rows,error:batchError} = await db.from('lomba_batches_public')
+    .select('code,label,kelas_min,kelas_max,is_practice,practice_closed,starts_at,ends_at,lobby_opens_at,durations')
+    .eq('event_slug', CFG.event).order('starts_at');
+  if (batchError) throw batchError;
+  render(ev,rows);
+  const boundaries = rows.flatMap(b => [b.lobby_opens_at,b.starts_at,b.ends_at]).map(Date.parse);
+  const now = Date.now();
+  const next = Math.min(...boundaries.filter(t => t > now));
+  if (Number.isFinite(next)) {
+    setTimeout(() => {
+      render(ev,rows);
+      loadSchedule();
+    }, Math.min(2147483647,next - now + 50));
+  }
+}
+function loadSchedule() {
+  main().catch(() => render(null,[],true));
 }
 
 $('masuk-form').addEventListener('submit', (e) => {
@@ -413,10 +345,15 @@ async function info() {
   if (Array.isArray(cfg.aturan) && cfg.aturan.length) {
     const box = $('aturan');
     box.replaceChildren();
+    const icons = new Map([['🔢','tiket'],['🎫','tiket'],['⏱️','roket'],['🚀','roket'],
+        ['✏️','catatan'],['🚫','perisai'],['🔁','sinyal'],['🏁','piala']]);
     for (const a of cfg.aturan) {
       const row = document.createElement('div');
       row.className = 'rule';
-      row.appendChild(cell('span', String(a.ikon ?? '•'), 'ic'));
+      const img = document.createElement('img');
+      img.src = '../../img/art/' + (icons.get(a.ikon) || 'catatan') + '.webp';
+      img.alt = '';
+      row.appendChild(img);
       const txt = document.createElement('span');
       if (a.judul) txt.appendChild(cell('b', String(a.judul)));
       txt.appendChild(document.createTextNode(String(a.teks ?? '')));
@@ -443,9 +380,14 @@ async function info() {
   }
 }
 
-main().catch(() => warn('Tidak bisa memuat data lomba. Periksa koneksi internet.'));
-sponsors();
+
 info();
+try {
+  const {createClient} = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  db = createClient(SUPA_URL,SUPA_KEY);
+  loadSchedule();
+} catch { render(null,[],true); }
+sponsors();
 </script>
 </body>
 </html>

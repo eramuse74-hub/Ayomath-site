@@ -40,159 +40,90 @@ if (new URLSearchParams(location.search).get('dari') !== 'skeddo')
   ini. Tidak ada keduanya: seluruh bagian sponsor hilang — halaman tetap rapi.
   ============================================================================
 -->
-<style>
-  :root{--teal:#1F9E8E;--violet:#6C5CE7;--coral:#FF6B6B;--gold:#D99A18;
-        --bg:#F7F8FC;--surface:#fff;--text:#2D2A45;--muted:#6b6880;
-        --line:rgba(45,42,69,.10)}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-       background:var(--bg);color:var(--text);line-height:1.6}
-  .wrap{max-width:820px;margin:0 auto;padding:24px}
-  header{text-align:center;padding:40px 20px 24px}
-  .logo{font-size:56px;line-height:1}
-  h1{font-size:32px;margin:10px 0 4px;font-weight:900}
-  .tag{color:var(--muted);font-size:17px;margin:0}
-  .card{background:var(--surface);border-radius:20px;padding:22px;margin:16px 0;
-        box-shadow:0 2px 14px rgba(45,42,69,.06)}
-  .sectitle{font-size:22px;font-weight:900;margin:34px 0 6px;text-align:center}
-  .subtle{color:var(--muted);text-align:center;margin:0 auto 8px;max-width:560px}
-  .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;
-         font-weight:800;letter-spacing:.3px}
-  .b-open{background:rgba(31,158,142,.14);color:var(--teal)}
-  .b-soon{background:rgba(217,154,24,.16);color:var(--gold)}
-  .b-done{background:rgba(45,42,69,.08);color:var(--muted)}
-  .org{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
-  .org div{background:var(--surface);border:1px solid var(--line);border-radius:14px;
-           padding:10px 16px;font-size:14px;text-align:center;min-width:150px}
-  .org b{display:block;font-size:12px;color:var(--muted);font-weight:700;
-         text-transform:uppercase;letter-spacing:.6px}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-  th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-  td.code{font-weight:800;letter-spacing:1px}
-  .rule{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
-  .rule .ic{font-size:22px;line-height:1.2}
-  .rule b{display:block}
-  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
-  a.btn{display:inline-block;text-decoration:none;font-weight:800;padding:14px 26px;
-        border-radius:14px;font-size:17px}
-  a.teal{background:var(--teal);color:#fff}
-  a.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
-  a.btn[aria-disabled=true]{background:#e7e7ee;color:#9a97ab;pointer-events:none}
-  /* Sponsors: logos sit on white so a transparent PNG never disappears, and
-     each one keeps its own aspect ratio inside a fixed box. */
-  .sponsors{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:12px}
-  .sp{background:#fff;border:1px solid var(--line);border-radius:16px;
-      display:flex;align-items:center;justify-content:center;padding:14px}
-  .sp img{display:block;max-width:100%;max-height:100%;object-fit:contain}
-  .sp-utama{width:210px;height:104px}
-  .sp-pendukung{width:140px;height:72px}
-  .sp span{font-size:13px;font-weight:700;color:var(--muted);text-align:center}
-  .sp-note{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
-  footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 24px 48px}
-  footer a{color:var(--teal)}
-  .err{background:rgba(255,107,107,.12);color:#b3403f;border-radius:14px;
-       padding:14px 16px;margin:16px 0}
-  /* Gerbang Skeddo: tanpa ?dari=skeddo, seluruh halaman diganti layar ini. */
-  .sk-gate{display:none;text-align:center;padding:64px 24px}
-  .sk-gate h1{font-size:28px;margin:10px 0 6px;font-weight:900}
-  .sk-gate .tag{margin:0 auto 22px}
-  html.sk-gated .wrap{display:none}
-  html.sk-gated .sk-gate{display:block}
-  @media (prefers-color-scheme: dark){
-    :root{--bg:#161029;--surface:#241c45;--text:#F1ECFF;--muted:#a99cc9;
-          --line:rgba(255,255,255,.10);--teal:#4ECEC9;--gold:#F0BE4D}
-    .sp{background:#fff}          /* logos are made for light backgrounds */
-    a.ghost{background:transparent}
-    a.btn[aria-disabled=true]{background:#2f2757;color:#6d648f}
-  }
-</style>
+<meta name="theme-color" content="#9EDFF7">
+<link rel="stylesheet" href="../../desa.css">
+
 <script data-goatcounter="https://esumar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
-<!-- Gerbang Skeddo — tampil hanya kalau script di <head> menandai html.sk-gated.
-     Nama class penanda SENGAJA beda dari .sk-gate: kalau sama, aturan
-     .sk-gate{display:none} ikut mengenai elemen <html> dan seluruh halaman
-     jadi putih kosong.
-     TODO(founder): ganti href dengan URL grup/event Skeddo AyoMath yang sebenarnya. -->
-<div class="sk-gate">
-  <div class="logo">🏆</div>
-  <h1>Lomba AyoMath di Skeddo</h1>
-  <p class="tag">Lomba dan latihan AyoMath diadakan melalui Skeddo. Gabung lewat
-    event-nya: di sana ada tombol <b>Join</b> untuk peserta dan <b>Watch</b>
-    untuk papan skor langsung.</p>
-  <a class="btn teal" id="sk-gate-btn" href="https://app.skeddo.com/g/b8c44237-39f6-4493-aa6e-f16c536846ac/ayomath">Gabung melalui Skeddo</a>
-</div>
-<div class="wrap">
-  <header>
-    <div class="logo">🏆</div>
-    <h1 id="ev-name">Lomba Matematika</h1>
-    <p class="tag" id="ev-status">Memuat…</p>
-    <div class="org" id="ev-org"></div>
-  </header>
+<body class="event">
+<section class="sk-gate card">
+  <div class="gate-art" aria-hidden="true"><div class="oren"></div></div>
+  <h1>Latihan AyoMath</h1>
+  <strong id="gate-status" role="status">Memuat jadwal…</strong>
+  <p id="gate-help">Buka acara di Skeddo untuk melihat latihan.</p>
+  <a class="btn primary" id="sk-gate-btn" href="https://app.skeddo.com/g/b8c44237-39f6-4493-aa6e-f16c536846ac/ayomath">Lihat grup Skeddo ↗</a>
+  <a class="note-link" href="../">← Lomba AyoMath</a>
+</section>
+<div class="event-page">
+<header class="scene">
+  <div class="wrap">
+    <nav class="bar">
+      <a class="brand" href="../"><img src="../../img/art/roket.webp" alt="">AyoMath</a>
+      <a class="back" href="../"><span lang="id">← Lomba</span></a>
 
-  <div id="alert"></div>
-
-  <div class="card">
-    <div class="sectitle" style="margin-top:0">Jadwal Sesi</div>
-    <p class="subtle">Peserta hanya mengerjakan pada sesi yang sudah ditentukan panitia.</p>
-    <div style="overflow-x:auto">
-      <table>
-        <thead>
-          <tr><th>Kode</th><th>Sesi</th><th>Kelas</th><th>Waktu</th><th>Durasi</th></tr>
-        </thead>
-        <tbody id="jadwal"><tr><td colspan="5">Memuat jadwal…</td></tr></tbody>
-      </table>
+    </nav>
+    <div class="hero">
+      <div class="copy">
+        <div class="eyebrow">Latihan matematika</div>
+        <h1 id="ev-name">Lomba AyoMath</h1>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <div class="oren"></div>
+        <div class="flight"><img src="../../img/art/roket.webp" alt=""></div>
+      </div>
     </div>
-    <div class="btns" id="mulai"></div>
   </div>
+</header>
+<main class="wrap">
+  <section class="card status" aria-live="polite">
+    <div>
+      <b id="ev-status">Memuat jadwal…</b>
+      <p id="next-step"></p>
+      <div id="alert" role="alert"></div>
+    </div>
+    <a class="btn primary" id="group" href="https://app.skeddo.com/g/b8c44237-39f6-4493-aa6e-f16c536846ac/ayomath">Lihat grup Skeddo ↗</a>
+    <div class="actions" id="mulai"></div>
+  </section>
+  <div class="org" id="ev-org"></div>
+  <section class="card">
+    <h2 class="heading"><img src="../../img/art/kalender.webp" alt="">Jadwal sesi</h2>
+    <table class="schedule">
+      <thead><tr><th>Kode</th><th>Sesi</th><th>Kelas</th><th>Jadwal (WIB)</th><th>Durasi</th></tr></thead>
+      <tbody id="jadwal"><tr><td colspan="5">Memuat jadwal…</td></tr></tbody>
+    </table>
+    <div class="actions">
+      <a class="btn" id="arena-link" href="arena.html">Lihat arena →</a>
+      <a class="btn" href="../riwayat/">Riwayat lomba →</a>
+    </div>
+  </section>
 
-  <div class="card">
-    <div class="sectitle" style="margin-top:0" id="aturan-judul">Aturan Lomba</div>
-    <!-- Daftar di bawah ini adalah bawaan. Kalau info.json berisi "aturan",
-         seluruh daftar ini diganti — lihat info.example.json. -->
+  <section class="card">
+    <h2 id="aturan-judul">Aturan latihan dan lomba</h2>
     <div id="aturan">
-    <div class="rule"><span class="ic">🔢</span><span><b>Masuk pakai nama panggilan (boleh kosong) dan kelas</b>
-      Nomor peserta diberikan otomatis — catat nomormu. Tidak ada akun, tidak ada login.
-      Sesi dengan daftar peserta tertutup memakai nomor dari panitia.</span></div>
-    <div class="rule"><span class="ic">⏱️</span><span><b>Lomba: semua mulai bersama</b>
-      Masuk ke ruang tunggu, lalu hitungan mundur 3-2-1 berbunyi saat soal dibuka.
-      Latihan: waktu berjalan sejak menekan MULAI. Waktu dihitung oleh server, bukan oleh komputer peserta.</span></div>
-    <div class="rule"><span class="ic">✏️</span><span><b>Boleh pakai kertas coret-coretan</b>
-      Kertas dikumpulkan kembali setelah sesi selesai.</span></div>
-    <div class="rule"><span class="ic">🚫</span><span><b>Tidak ada petunjuk dan tidak ada pengulangan</b>
-      Semua peserta di satu kelas mengerjakan soal yang sama persis.</span></div>
-    <div class="rule"><span class="ic">🔁</span><span><b>Terputus? Buka lagi halaman yang sama</b>
-      Jawaban dan sisa waktu tersimpan di server — lanjut dari soal terakhir.</span></div>
-    <div class="rule"><span class="ic">🏁</span><span><b>Hasil diumumkan setelah sesi ditutup</b>
-      Peringkat tidak ditampilkan selama lomba berlangsung.</span></div>
+      <div class="rule"><img src="../../img/art/tiket.webp" alt=""><span><b>Pilih kelasmu</b>Nama panggilan boleh kosong. Catat nomor peserta yang muncul atau gunakan nomor dari panitia.</span></div>
+      <div class="rule"><img src="../../img/art/roket.webp" alt=""><span><b>Perhatikan waktu</b>Waktu latihan dihitung sejak kamu menekan Mulai. Saat lomba, semua peserta mulai bersama.</span></div>
+      <div class="rule"><img src="../../img/art/catatan.webp" alt=""><span><b>Boleh memakai kertas buram</b>Kumpulkan kembali kertas setelah sesi selesai.</span></div>
+      <div class="rule"><img src="../../img/art/buku-buka.webp" alt=""><span><b>Kerjakan sendiri</b>Semua peserta di kelas yang sama mendapat soal yang sama. Saat lomba, tidak ada petunjuk atau kesempatan mengulang.</span></div>
+      <div class="rule"><img src="../../img/art/sinyal.webp" alt=""><span><b>Koneksi terputus?</b>Buka lagi halaman ini. Jawaban dan sisa waktu tersimpan. Lanjutkan dari soal terakhir.</span></div>
+      <div class="rule"><img src="../../img/art/piala.webp" alt=""><span><b>Hasil di akhir sesi</b>Peringkat diumumkan setelah sesi ditutup.</span></div>
     </div>
-  </div>
-
-  <!-- Kartu tambahan dari info.json ("bagian"): hadiah, kontak panitia, denah
-       lokasi, apa saja. Kosong = tidak ada yang muncul. -->
+  </section>
   <div id="bagian"></div>
-
-  <div id="sponsor-wrap" hidden>
-    <div class="sectitle">Didukung oleh</div>
+  <section id="sponsor-wrap" hidden>
+    <h2>Didukung oleh</h2>
     <div class="sponsors" id="sponsors"></div>
-  </div>
-
+  </section>
   <footer>
-    <p><a id="arena-link" href="arena.html">🚀 Arena langsung — balapan roket</a> ·
-       <a id="live-link" href="live.html?dari=skeddo&amp;papan=panitia">papan panitia</a></p>
-    <p>Diselenggarakan di atas platform <b>AyoMath</b> ·
-       <a href="https://www.ayomath.com/ayomath/">Tentang AyoMath</a> ·
-       <a href="https://www.ayomath.com/privacy.html">Kebijakan Privasi</a></p>
-    <p>Yang tercatat: nomor peserta, nama panggilan yang diisi sendiri (boleh
-       dikosongkan), kelas, asal sekolah, nilai, dan waktu pengerjaan. Panitia
-       dapat menghapus data peserta.</p>
+    <a href="https://www.ayomath.com/ayomath/">Tentang AyoMath</a>
+    <a href="https://www.ayomath.com/privacy.html">Kebijakan privasi</a>
+    <a id="live-link" href="live.html?dari=skeddo&amp;papan=panitia">Papan panitia</a>
+    <p>Data yang dicatat meliputi nomor peserta, nama panggilan (opsional), kelas, sekolah, nilai, dan waktu pengerjaan.
+    Panitia dapat menghapus data peserta.</p>
   </footer>
+</main>
 </div>
 
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
 // ── Yang perlu diubah untuk event baru ───────────────────────────────────────
 const CFG = {
   event: 'latihan',                        // lomba_events.slug
@@ -203,7 +134,7 @@ const CFG = {
 // Kunci anon memang publik: RLS dan RPC security-definer yang menjaga data.
 const SUPA_URL = 'https://koadqcjejecqpnufkhyx.supabase.co';
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtvYWRxY2plamVjcXBudWZraHl4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxMzQ1NDEsImV4cCI6MjA5NTcxMDU0MX0.IQUnBXrGsz1fCRTvUb0f5vI8AKhmASoegvVs09wqbaI';
-const db = createClient(SUPA_URL, SUPA_KEY);
+let db;
 
 const $ = (id) => document.getElementById(id);
 
@@ -217,136 +148,146 @@ function cell(tag, text, cls) {
   return el;
 }
 
-const jam = (iso) => new Date(iso).toLocaleTimeString('id-ID',
-  { hour: '2-digit', minute: '2-digit' });
-const tanggal = (iso) => new Date(iso).toLocaleDateString('id-ID',
-  { day: 'numeric', month: 'long', year: 'numeric' });
-
-function warn(msg) {
-  const box = document.createElement('div');
-  box.className = 'err';
-  box.textContent = msg;
-  $('alert').replaceChildren(box);
+const zone = 'Asia/Jakarta';
+function dateWIB(iso, withTime = false) {
+  return new Date(iso).toLocaleString('id-ID', {
+    timeZone: zone, day: 'numeric', month: 'long', year: 'numeric',
+    ...(withTime ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } : {})
+  }) + (withTime ? ' WIB' : '');
 }
 
-async function main() {
-  // 1. Event — nama, tuan rumah, penyelenggara. Draft tidak terbaca oleh anon,
-  //    jadi halaman untuk event yang belum dipublikasikan akan bilang begitu.
-  const { data: ev, error: evErr } = await db
-    .from('lomba_events').select('*').eq('slug', CFG.event).maybeSingle();
+// Both practice and official sessions have a [start, end) window.
+// Only official sessions can admit participants to an early lobby.
+function phase(b, ev, now) {
+  if (ev.status === 'closed' || now >= Date.parse(b.ends_at)) return 'closed';
+  if (now < Date.parse(b.is_practice ? b.starts_at : b.lobby_opens_at || b.starts_at)) return 'future';
+  if (b.is_practice && b.practice_closed) return 'paused';
+  return 'open';
+}
+function stateText(b, state) {
+  if (state === 'closed') return Date.parse(b.ends_at) > Date.now()
+    ? 'Sudah ditutup' : 'Sudah ditutup pada ' + dateWIB(b.ends_at);
+  if (state === 'paused') return 'Latihan ditutup sementara selama lomba';
+  if (state === 'future') return 'Akan dibuka pada ' +
+    dateWIB(b.is_practice ? b.starts_at : b.lobby_opens_at || b.starts_at, true);
+  return 'Buka sekarang sampai ' + dateWIB(b.ends_at, true);
+}
+function byPriority(a, b) {
+  const order = {open: 0, future: 1, paused: 2, closed: 3};
+  return order[a.state] - order[b.state] || (a.state === 'closed'
+    ? Date.parse(b.b.ends_at) - Date.parse(a.b.ends_at)
+    : Date.parse(a.b.starts_at) - Date.parse(b.b.starts_at));
+}
 
-  if (evErr || !ev) {
-    $('ev-status').textContent = 'Belum dibuka';
-    warn('Halaman lomba ini belum dipublikasikan. Silakan cek kembali nanti ' +
-         'atau hubungi panitia.');
-    $('jadwal').replaceChildren(
-      (() => { const tr = document.createElement('tr');
-               tr.appendChild(cell('td', 'Jadwal belum tersedia.'));
-               tr.firstChild.colSpan = 5; return tr; })());
-    return;
-  }
+function updateGate(message, state, ev) {
+  $('gate-status').textContent = message;
+  const active = state === 'open' || state === 'future';
+  $('gate-help').textContent = state === 'open'
+    ? 'Buka acara di Skeddo. Pilih Join untuk berlatih atau Watch untuk menonton.'
+    : state === 'future' ? 'Kembali ke acara di Skeddo saat sesi dibuka.'
+    : state === 'paused' ? 'Cek lagi setelah lomba selesai.'
+    : 'Pantau jadwal berikutnya di grup AyoMath di Skeddo.';
+  const link = $('sk-gate-btn');
+  const url = active && /^https:\/\//i.test(ev?.skeddo_url) && ev.skeddo_url;
+  link.href = url || 'https://app.skeddo.com/g/b8c44237-39f6-4493-aa6e-f16c536846ac/ayomath';
+  link.textContent = url ? 'Lihat acara di Skeddo ↗' : 'Lihat grup Skeddo ↗';
+}
+function emptyRow(msg) {
+  const tr = document.createElement('tr');
+  const td = cell('td', msg);
+  td.colSpan = 5;
+  tr.append(td);
+  $('jadwal').replaceChildren(tr);
+}
 
-  $('ev-name').textContent = ev.name;
-  document.title = ev.name + ' — AyoMath';
-  // Tautan event Skeddo yang asli (diisi staf di lomba/admin.html) dipakai
-  // tombol gerbang; tanpanya tombol tetap ke app.skeddo.com.
-  if (ev.skeddo_url) $('sk-gate-btn').href = ev.skeddo_url;
-
-  const org = $('ev-org');
-  org.replaceChildren();
-  for (const [label, value] of [
-    ['Tuan rumah', ev.host], ['Penyelenggara', ev.organizer],
-    ['Platform', 'AyoMath'],
-  ]) {
-    const d = document.createElement('div');
-    d.appendChild(cell('b', label));
-    d.appendChild(cell('span', value));
-    org.appendChild(d);
-  }
-
-  // 2. Sesi — jadwal, jumlah soal per kelas, dan tombol mulai untuk sesi yang
-  //    sedang berjalan.
-  const { data: batches } = await db
-    .from('lomba_batches_public').select('*')
-    .eq('event_slug', CFG.event).order('starts_at');
-
-  const now = new Date();
-  const rows = batches ?? [];
-  // Batch latihan tidak punya jendela waktu (aturan latihan, lomba_admin.sql):
-  // selalu terbuka selama event-nya published.
-  const open = rows.filter(b => (b.is_practice && !b.practice_closed) ||
-    (!b.is_practice && new Date(b.starts_at) <= now && now < new Date(b.ends_at)));
-  const next = rows.find(b => new Date(b.starts_at) > now);
-  // Latihan ditutup otomatis selama sesi resmi event yang sama berlangsung
-  // (aturan latihan, lomba_admin.sql): praktik bebas dihentikan sementara.
-  const anyPracticeClosed = rows.some(b => b.is_practice && b.practice_closed);
-
-  $('ev-status').textContent =
-    ev.status === 'closed' ? 'Lomba sudah selesai'
-    : open.length ? (open.every(b => b.is_practice) ? 'Latihan terbuka — boleh diulang selama jendela latihan' : 'Sesi sedang berlangsung')
-    : anyPracticeClosed ? 'Latihan ditutup sementara — lomba sedang berlangsung'
-    : next ? `Sesi berikutnya ${tanggal(next.starts_at)} pukul ${jam(next.starts_at)}`
-    : 'Belum ada sesi terjadwal';
+function render(ev, rows, failed = false) {
+  const now = Date.now();
+  const items = rows.map(b => ({b,state:phase(b,ev,now)})).sort(byPriority);
+  const first = items[0];
+  const state = first?.state || (ev?.status === 'closed' ? 'closed' : 'empty');
+  const active = state === 'open' || state === 'future';
+  const message = failed ? 'Jadwal tidak dapat dimuat.'
+    : first ? first.b.code + ' · ' + stateText(first.b,state)
+    : state === 'closed' ? 'Lomba sudah ditutup.' : 'Belum ada sesi terjadwal.';
+  $('ev-status').textContent = message;
+  $('next-step').textContent = failed ? 'Periksa koneksi dan muat ulang halaman.'
+    : state === 'closed' ? 'Belum ada sesi baru. Lihat riwayat atau pantau jadwal di Skeddo.'
+    : state === 'future' ? 'Kembali saat sesi dibuka.'
+    : state === 'paused' ? 'Cek lagi setelah lomba selesai.'
+    : state === 'open' ? 'Pilih sesi untuk mulai mengerjakan.'
+    : 'Pantau jadwal berikutnya di grup AyoMath di Skeddo.';
+  $('group').hidden = active;
+  $('arena-link').textContent = active ? 'Tonton arena →' : 'Lihat arena →';
+  updateGate(message,state,ev);
 
   const tbody = $('jadwal');
   tbody.replaceChildren();
-  if (!rows.length) {
+  if (!items.length) emptyRow(failed ? 'Coba muat ulang halaman.' : 'Belum ada jadwal baru.');
+  for (const {b,state} of items) {
     const tr = document.createElement('tr');
-    const td = cell('td', 'Jadwal belum diumumkan.');
-    td.colSpan = 5; tr.appendChild(td); tbody.appendChild(tr);
+    const grades = b.kelas_min === b.kelas_max ? b.kelas_min : b.kelas_min + '–' + b.kelas_max;
+    const minutes = Object.values(b.durations ?? {}).map(d => Math.round(d / 60));
+    const min = Math.min(...minutes), max = Math.max(...minutes);
+    const duration = minutes.length ? (min === max ? min : min + '–' + max) + ' menit' : '—';
+    const time = document.createElement('td');
+    const title = {closed:'Sudah ditutup', open:'Buka sekarang', future:'Akan dibuka', paused:'Ditutup sementara'};
+    time.append(cell('span',title[state],'pill'));
+    time.firstChild.classList.add(state);
+    const end = dateWIB(b.ends_at,true);
+    const start = dateWIB(b.starts_at,true);
+    const sameDay = dateWIB(b.starts_at) === dateWIB(b.ends_at);
+    const endTime = new Date(b.ends_at).toLocaleTimeString('id-ID',
+      { timeZone:zone, hour:'2-digit', minute:'2-digit' });
+    time.append(cell('small',sameDay ? start.replace(' WIB','–' + endTime + ' WIB') : start + ' – ' + end));
+    if (!b.is_practice && Date.parse(b.lobby_opens_at) < Date.parse(b.starts_at))
+      time.append(cell('small','Ruang tunggu · ' + dateWIB(b.lobby_opens_at,true)));
+    tr.append(cell('td',b.code,'code'),cell('td',b.label),cell('td',grades),time,cell('td',duration));
+    Array.from(tr.cells).forEach((td,i) => { td.dataset.label = tbody.closest('table').tHead.rows[0].cells[i].textContent; });
+    tbody.append(tr);
   }
-  for (const b of rows) {
-    const tr = document.createElement('tr');
-    tr.appendChild(cell('td', b.code, 'code'));
-    tr.appendChild(cell('td', b.label));
-    tr.appendChild(cell('td', b.kelas_min === b.kelas_max
-      ? `${b.kelas_min}` : `${b.kelas_min}–${b.kelas_max}`));
-    // Sesi sungguhan mulai dan selesai di hari yang sama. Batch latihan bisa
-    // dibuka berhari-hari, dan menuliskan jamnya saja membuatnya terbaca
-    // seperti sesi nol menit ("10.26–10.26").
-    const t1 = new Date(b.starts_at), t2 = new Date(b.ends_at);
-    tr.appendChild(cell('td', b.is_practice
-      ? (b.practice_closed ? 'Ditutup saat lomba' : 'Latihan — kapan saja')
-      : t1.toDateString() === t2.toDateString()
-      ? `${tanggal(b.starts_at)}, ${jam(b.starts_at)}–${jam(b.ends_at)}`
-      : `${tanggal(b.starts_at)} ${jam(b.starts_at)} – ${tanggal(b.ends_at)} ${jam(b.ends_at)}`));
-    // Panjang paper berbeda per kelas (K1–2 lebih pendek), jadi tampilkan
-    // rentangnya, bukan satu angka yang menyesatkan.
-    const soal = Object.values(b.durations ?? {}).map(d => Math.round(d / 60));
-    const min = Math.min(...soal), max = Math.max(...soal);
-    tr.appendChild(cell('td', soal.length
-      ? (min === max ? `${min} menit` : `${min}–${max} menit`) : '—'));
-    tbody.appendChild(tr);
-  }
-
   const mulai = $('mulai');
   mulai.replaceChildren();
-  if (open.length) {
-    for (const b of open) {
-      const a = document.createElement('a');
-      a.className = 'btn teal';
-      // ?lomba= dan bukan #/lomba/ : Flutter menulis ulang fragment URL saat
-      // aplikasi mulai, jadi bentuk query inilah yang selamat kalau peserta
-      // menekan refresh di tengah lomba. &dari=skeddo membawa tanda gerbang
-      // Skeddo — pengunjung halaman ini sudah lewat gerbang, jangan suruh
-      // mereka lewat lagi di game-nya.
-      // AKSES (docs/LOMBA_ACCESS.md): bila tautan ke halaman ini membawa
-      // &k=<kunci batch> (dari event Skeddo), teruskan ke game — batch latihan
-      // yang sudah dikunci menolak Mulai tanpa kunci itu. Kunci tidak pernah
-      // ditulis di halaman ini sendiri.
-      const k = new URLSearchParams(location.search).get('k');
-      a.href = `${CFG.play}/?lomba=${encodeURIComponent(b.code)}&dari=skeddo`
-        + (k ? `&k=${encodeURIComponent(k)}` : '');
-      a.textContent = open.length > 1 ? `▶ MULAI — ${b.code}` : '▶ MULAI';
-      mulai.appendChild(a);
-    }
-  } else {
-    const a = document.createElement('a');
-    a.className = 'btn teal';
-    a.setAttribute('aria-disabled', 'true');
-    a.textContent = next ? '▶ MULAI (belum dibuka)' : '▶ MULAI (tidak ada sesi)';
-    mulai.appendChild(a);
+  if (document.documentElement.classList.contains('sk-gated')) return;
+  const key = new URLSearchParams(location.search).get('k');
+  for (const {b,state} of items) {
+    if (state !== 'open') continue;
+    const link = cell('a', 'Mulai · ' + b.code, 'btn primary');
+    link.href = CFG.play + '/?lomba=' + encodeURIComponent(b.code) + '&dari=skeddo'
+      + (key ? '&k=' + encodeURIComponent(key) : '');
+    mulai.append(link);
   }
+}
+async function main() {
+  const {data:ev,error} = await db.from('lomba_events').select('*').eq('slug', CFG.event).maybeSingle();
+  if (error) throw error;
+  if (!ev) { render(null,[]); return; }
+  $('ev-name').textContent = ev.name;
+  document.title = ev.name + ' — AyoMath';
+  const org = $('ev-org');
+  org.replaceChildren();
+  for (const [label,value] of [['Penyelenggara',ev.organizer],['Tuan rumah',ev.host],['Platform','AyoMath']]) {
+    if (!value) continue;
+    const d = document.createElement('div');
+    d.append(cell('b',label),cell('span',value));
+    org.append(d);
+  }
+  const {data:rows,error:batchError} = await db.from('lomba_batches_public')
+    .select('code,label,kelas_min,kelas_max,is_practice,practice_closed,starts_at,ends_at,lobby_opens_at,durations')
+    .eq('event_slug', CFG.event).order('starts_at');
+  if (batchError) throw batchError;
+  render(ev,rows);
+  const boundaries = rows.flatMap(b => [b.lobby_opens_at,b.starts_at,b.ends_at]).map(Date.parse);
+  const now = Date.now();
+  const next = Math.min(...boundaries.filter(t => t > now));
+  if (Number.isFinite(next)) {
+    setTimeout(() => {
+      render(ev,rows);
+      loadSchedule();
+    }, Math.min(2147483647,next - now + 50));
+  }
+}
+function loadSchedule() {
+  main().catch(() => render(null,[],true));
 }
 
 // 3. Sponsor — dari Supabase (halaman admin), berkas lokal sebagai cadangan.
@@ -419,10 +360,15 @@ async function info() {
   if (Array.isArray(cfg.aturan) && cfg.aturan.length) {
     const box = $('aturan');
     box.replaceChildren();
+    const icons = new Map([['🔢','tiket'],['🎫','tiket'],['⏱️','roket'],['🚀','roket'],
+        ['✏️','catatan'],['🚫','perisai'],['🔁','sinyal'],['🏁','piala']]);
     for (const a of cfg.aturan) {
       const row = document.createElement('div');
       row.className = 'rule';
-      row.appendChild(cell('span', String(a.ikon ?? '•'), 'ic'));
+      const img = document.createElement('img');
+      img.src = '../../img/art/' + (icons.get(a.ikon) || 'catatan') + '.webp';
+      img.alt = '';
+      row.appendChild(img);
       const txt = document.createElement('span');
       if (a.judul) txt.appendChild(cell('b', String(a.judul)));
       txt.appendChild(document.createTextNode(String(a.teks ?? '')));
@@ -449,9 +395,13 @@ async function info() {
   }
 }
 
-main().catch(() => warn('Tidak bisa memuat data lomba. Periksa koneksi internet.'));
-sponsors();
 info();
+try {
+  const {createClient} = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  db = createClient(SUPA_URL,SUPA_KEY);
+  loadSchedule();
+} catch { render(null,[],true); }
+sponsors();
 </script>
 </body>
 </html>

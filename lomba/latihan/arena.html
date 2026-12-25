@@ -929,7 +929,7 @@ async function loadEvent() {
       'Platform AyoMath · nama peserta tidak ditampilkan');
   }
   const { data } = await db.from('lomba_batches_public').select('*').eq('event_slug', CFG.event).order('starts_at');
-  S.batches = data ?? [];
+  S.batches = data ?? []; S.loaded = true;
   pickBatch();
 }
 
@@ -1026,7 +1026,17 @@ function tick() {
   const mode = modeOf(b);
   if (mode !== S.mode) show(mode);
   const t = now();
-  if (!b) { $('clock-big').textContent = '--:--'; $('pra-clock').textContent = '--:--'; $('pra-at').textContent = 'Belum ada sesi terjadwal.'; return; }
+  if (!b) {
+    // Belum ada sesi: sambutan, bukan jam kosong. Sebelum data datang: memuat.
+    const siap = S.loaded;
+    $('clock').style.visibility = 'hidden';
+    $('live-txt').textContent = siap ? 'SEGERA' : 'MEMUAT';
+    $('pra').querySelector('.k').textContent = 'ARENA ROKET';
+    $('pra-clock').textContent = siap ? 'Segera hadir' : '…';
+    $('pra-at').textContent = siap ? 'Belum ada sesi terjadwal. Balapan roket tampil di sini saat sesi dibuka.' : 'Memuat jadwal…';
+    return;
+  }
+  $('clock').style.visibility = '';
   const open = new Date(b.lobby_opens_at ?? b.starts_at).getTime();
   const start = new Date(b.starts_at).getTime(), end = new Date(b.ends_at).getTime();
   const clock = $('clock');
