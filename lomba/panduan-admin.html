@@ -156,7 +156,7 @@
     <p>Semua pekerjaan admin dilakukan di satu halaman: <b><a href="admin.html">www.ayomath.com/lomba/admin.html</a></b>. Peserta tidak perlu akun; mereka masuk dengan <b>nomor peserta + PIN</b> yang tercetak di kartu dari admin.</p>
     <ul class="note">
       <li>Di <b>Sekarang</b>, lihat sesi yang <b>Buka</b>, <b>Akan datang</b>, atau <b>Selesai</b> dalam WIB. Klik kode sesi untuk membuka kartunya.</li>
-      <li>Jika sudah waktunya sesi dibuka tetapi event masih <b>Draft</b> atau <b>Closed</b>, klik <b>Periksa status</b>.</li>
+      <li>Jika sudah waktunya sesi dibuka tetapi event masih <b>Draft</b> atau <b>Ditutup</b>, klik <b>Periksa status</b>.</li>
       <li>Jika jamnya berbeda, bandingkan kedua jadwal. Klik <b>Pakai jam Skeddo</b> dua kali untuk menyamakan jam sesi dengan Skeddo.</li>
     </ul>
     <div class="tbl"><table>
@@ -180,14 +180,14 @@
         <ul>
           <li><b>Slug</b>: nama folder pendek, huruf kecil dan tanda hubung, mis. <code>ioa-lombok-bangkit</code>.</li>
           <li><b>Nama event</b>, <b>Penyelenggara (host)</b> mis. Dinas Pendidikan Kab. Lombok Tengah, <b>Pelaksana</b> mis. IOA.</li>
-          <li>Klik <b>Simpan sebagai draft</b>.</li>
+          <li>Klik <b>Buat event (draft)</b>.</li>
         </ul></li>
       <li>Klik nama event untuk membuka kartu. Buka <b>Seri, edisi dan bendera</b>, lalu isi <b>Seri</b> (baris 1, mis. <i>IOA Math Competition</i>) dan <b>Edisi</b> (baris 2, mis. <i>Lombok Bangkit</i>), pilih <b>Warna aksen</b>, pilih <b>Bendera</b> (Indonesia / tanpa bendera / gambar sendiri lewat URL https), lalu <b>Simpan seri / edisi</b>.</li>
       <li>Di bagian <b>Tautan Skeddo</b> setelah daftar sesi, isi alamat event di Skeddo sebagai tujuan tombol "Gabung melalui Skeddo" di ayomath.com (bukan tautan main):
         <ul><li>Biasanya tidak perlu ditempel: setelah tautan JOIN dipasang di event Skeddo, kartu event menampilkan <b>Ditemukan di Skeddo</b> → klik <b>Pakai alamat ini</b>.</li>
           <li>Cara manual tetap ada: tombol Share di Skeddo → salin → tempel → <b>Simpan alamat Skeddo</b>.</li></ul></li>
       <li>Tambahkan <b>sponsor</b> di bagian Sponsor: nama, logo (png/jpg/svg/webp, maks 500 KB), tautan, tingkat <i>utama</i> atau <i>pendukung</i>.</li>
-      <li>Saat semua siap, klik <b>Published</b>. Selama masih <i>Draft</i>, halaman publik dan game tidak menampilkan event ini.</li>
+      <li>Saat semua siap, klik <b>Terbitkan</b>. Selama masih <i>Draft</i>, halaman publik dan game tidak menampilkan event ini. Sesudah terbit semua isian masih bisa diubah; begitu disimpan langsung berlaku.</li>
       <li>Minta tim AyoMath membuat <b>folder halaman event</b> (<code>/lomba/&lt;slug&gt;/</code>, berisi halaman depan dan arena). Ini satu kali per event.
         <ul><li>Sebelum folder itu ada (mis. untuk uji coba), arena tetap bisa dibuka di <code>www.ayomath.com/lomba/latihan/arena.html?event=&lt;slug&gt;</code>.</li></ul></li>
     </ol>
@@ -197,7 +197,7 @@
     <h2 id="sesi"><span class="when">H-7</span>Menyiapkan sesi (batch)</h2>
     <p>Satu sesi = satu kelompok anak yang mengerjakan soal bersamaan, mis. <i>Batch 2 · Kelas 3–4</i>. Soal disiapkan tim AyoMath; admin mengatur jadwal dan aturannya.</p>
     <ol>
-      <li>Buat sesi baru dengan <b>Salin batch</b> dari sesi yang sudah ada (tombol <b>Ubah</b> → isi kode baru, mis. <code>LMT26-B2</code> → <b>Salin batch</b>). Kode ini yang diketik anak, jadi buat pendek dan jelas.</li>
+      <li>Buat sesi baru dengan <b>Salin sesi</b> di sesi yang sudah ada (isi kode baru, mis. <code>LMT26-B2</code> → <b>Buat salinan</b>). Kode ini yang diketik anak, jadi buat pendek dan jelas.</li>
       <li>Klik <b>Ubah</b> pada sesi baru dan isi:</li>
     </ol>
     <div class="tbl"><table>
@@ -257,7 +257,7 @@
   <section class="card">
     <h2 id="sebelum"><span class="when">Hari H</span>Sebelum sesi mulai (60 menit sebelumnya)</h2>
     <ul class="check">
-      <li><label><input type="checkbox"><span>Masuk ke admin.html di laptop panitia <b>dengan kata sandi</b> (bukan kode email); pastikan event berstatus <b>Published</b> dan jam sesi benar. Minimal dua staf sudah bisa masuk.</span></label></li>
+      <li><label><input type="checkbox"><span>Masuk ke admin.html di laptop panitia <b>dengan kata sandi</b> (bukan kode email); pastikan event berstatus <b>Terbit</b> dan jam sesi benar. Minimal dua staf sudah bisa masuk.</span></label></li>
       <li><label><input type="checkbox"><span>Buka arena di laptop proyektor: <b>www.ayomath.com/lomba/&lt;slug&gt;/arena.html</b> (tambahkan <code>?batch=&lt;KODE&gt;</code> bila dua sesi berjalan bersamaan). Di laptop tampil lanskap; di HP otomatis potret.</span></label></li>
       <li><label><input type="checkbox"><span>Klik tombol suara di pojok kanan atas arena: sekali untuk <b>efek</b>, dua kali untuk <b>efek + pengumuman suara</b>. Coba dengar dulu; gunakan Chrome.</span></label></li>
       <li><label><input type="checkbox"><span>Di setiap komputer aula, buka <b>play.ayomath.com/?lomba=&lt;KODE&gt;</b> sebelum anak duduk. Atau anak membuka www.ayomath.com/lomba → kotak <b>Masuk lomba</b> → ketik kode sesi.</span></label></li>
@@ -287,7 +287,7 @@
   <section class="card">
     <h2 id="setelah">Setelah sesi</h2>
     <ol>
-      <li>Saat jam selesai tiba, sesi tertutup sendiri. Bila ingin menutup lebih awal, klik <b>Tutup batch</b> di akhir baris <b>Hari lomba</b> (dua kali): anak yang belum selesai dinilai dari jawaban yang sudah tersimpan.</li>
+      <li>Saat jam selesai tiba, sesi tertutup sendiri. Bila ingin menutup lebih awal, klik <b>Tutup sesi</b> di akhir baris <b>Hari lomba</b> (dua kali): anak yang belum selesai dinilai dari jawaban yang sudah tersimpan.</li>
       <li>Arena berpindah otomatis ke <b>upacara hasil</b>: peringkat 10 sampai 4 muncul satu per satu, lalu juara 3, 2, 1 di podium, lalu juara sekolah, lalu tabel lengkap. Tombol <b>Putar ulang</b> mengulang upacara; tab <b>Kelas 3 / Kelas 4 / Semua</b> berpindah kelas.</li>
       <li>Klik <b>Unduh hasil (CSV)</b> pada sesi itu. Berkas berisi kelas, peringkat, nomor, sekolah, nilai, poin, dan waktu. Kirim ke IOA untuk dicocokkan dengan nama dan untuk sertifikat.</li>
       <li>Simpan berkas hasil dan CSV peserta di folder event. Jangan menghapus peserta sesi resmi; sistem memang tidak mengizinkannya.</li>
@@ -296,7 +296,7 @@
         <ul><li>Anak yang belum selesai dinilai dari jawaban tersimpan.</li>
           <li>CSV hasil lengkap seluruh sesi terunduh otomatis.</li>
           <li>Ringkasan masuk <a href="riwayat/">Riwayat</a>: jumlah peserta + juara 1–3 tiap kelas (nomor + sekolah, tanpa nama), tabel medali sekolah, sponsor.</li>
-          <li>Event menjadi <b>Closed</b>.</li>
+          <li>Event menjadi <b>Ditutup</b>.</li>
           <li>Tombol ini menolak selama masih ada sesi resmi yang belum lewat jam Selesai-nya.</li>
           <li>Centang <b>Tampilkan di Riwayat publik</b> hanya bila penyelenggara setuju. Bisa diubah nanti: <b>Tampilkan publik</b> / <b>Sembunyikan</b> / <b>Hapus</b> di daftar riwayat event itu.</li></ul></li>
     </ol>
@@ -316,7 +316,7 @@
       <li><b>Akhir putaran latihan</b>: klik <b>Akhiri &amp; simpan</b>.
         <ul><li>Hasil putaran masuk Riwayat sebagai <i>Latihan</i>.</li>
           <li>Entri latihan pindah ke arsip staf (tidak hilang) → papan kosong untuk putaran berikutnya.</li>
-          <li>Putaran berikutnya: buat event Skeddo baru dengan tautan JOIN yang sama → klik <b>Published</b> → <b>Pakai jam Skeddo</b>.</li></ul></li>
+          <li>Putaran berikutnya: buat event Skeddo baru dengan tautan JOIN yang sama → klik <b>Terbitkan lagi</b> → <b>Pakai jam Skeddo</b>.</li></ul></li>
     </ol>
   </section>
 

@@ -143,7 +143,15 @@
   .settings[open]{padding-bottom:16px}
   .event .links{margin-left:auto;gap:18px}
   .event .links a,.sp-row a{min-width:48px}
-  .event .status{gap:8px}
+  .event .status{display:grid;gap:8px}
+  .steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;align-items:center}
+  .steps li{color:var(--muted);opacity:.6;font:700 1rem/1.4 var(--display);padding:3px 6px}
+  .steps li.pill{opacity:1;color:#9CF2BF;padding:3px 11px}
+  .steps li.pill.draft{color:#ACD6FF}
+  .steps li.pill.closed{color:var(--text)}
+  .steps li+li:before{content:"›";margin-right:10px;color:var(--muted)}
+  .steps li.pill:before{content:none}
+  .steps li:has(+.pill):after{content:"›";margin-left:12px;color:var(--muted)}
   .batch{scroll-margin:10px}
   .batch .head{justify-content:start}
   .head .pill:first-child{font-size:1.1rem}
@@ -370,7 +378,7 @@
           <div><label for="ne-host">Penyelenggara (host)</label><input id="ne-host" placeholder="Dinas Pendidikan Kab. Lombok Tengah"></div>
           <div><label for="ne-org">Pelaksana (organizer)</label><input id="ne-org" placeholder="IOA"></div>
         </div>
-        <div class="row" style="margin-top:10px"><button id="ne-save">Simpan sebagai draft</button></div>
+        <div class="row" style="margin-top:10px"><button id="ne-save">Buat event (draft)</button></div>
         <div class="msg" id="ne-msg"></div>
         <p class="sub">Halaman publiknya belum otomatis ada: salin folder <code>lomba/latihan/</code>
           menjadi <code>lomba/&lt;slug&gt;/</code> dan ganti <code>CFG.event</code> (website/README.md).</p>
@@ -754,9 +762,9 @@ function drawNow(now) {
       ]));
     }
     if (state === 'live' && ev.status !== 'published') {
-      const row = notice(title + ' · ' + ev.status, [
+      const row = notice(title + ' · ' + statusNames[ev.status], [
         (inLobby(b, now) ? 'Sudah waktunya ruang tunggu dibuka.' : 'Sesi sudah dijadwalkan mulai.') +
-        ' Status event belum Published. Jadwal soal · ' + hours(b)
+        ' Event ini belum terbit, jadi peserta tidak bisa masuk. Jadwal soal · ' + hours(b)
       ], true);
       row.appendChild(btn('Periksa status', 'ghost', () => goTo(b, true)));
       warnings.push(row);
@@ -784,7 +792,7 @@ function drawNow(now) {
       const li = el('li');
       const jump = btn(null, 'jump', () => goTo(b));
       const ev = eventOf(b);
-      const note = inLobby(b, now) ? ' · ruang tunggu' : ev.status !== 'published' ? ' · ' + ev.status : '';
+      const note = inLobby(b, now) ? ' · ruang tunggu' : ev.status !== 'published' ? ' · ' + statusNames[ev.status] : '';
       jump.append(el('strong', b.code + note), el('span', hours(b)));
       jump.title = ev.name + ' · ' + b.label;
       li.appendChild(jump);
@@ -811,7 +819,7 @@ function practicePaused(b, now) {
 function batchState(b, now) {
   const state = phase(b, now);
   if (state === 'live') {
-    if (eventOf(b).status !== 'published') return el('span', 'Jadwal buka · belum Published', 'pill draft');
+    if (eventOf(b).status !== 'published') return el('span', 'Jadwal buka · event belum terbit', 'pill draft');
     if (practicePaused(b, now)) return el('span', 'Latihan dijeda', 'pill draft');
     if (inLobby(b, now)) return el('span', 'Buka · ruang tunggu', 'pill live');
   }
@@ -862,11 +870,20 @@ function drawEvents() {
   refreshSchedule();
 }
 
+const statusNames = { draft: 'Draft', published: 'Terbit', closed: 'Ditutup' };
+const statusHelp = {
+  draft: 'Hanya staf yang melihat event ini. Siapkan semuanya, lalu klik Terbitkan.',
+  published: 'Tampil di halaman publik. Peserta bisa masuk saat sesinya buka. Semua isian masih bisa diubah: '
+    + 'begitu disimpan langsung berlaku, tidak perlu terbit ulang.',
+  closed: 'Masih tampil di halaman publik, tetapi peserta baru tidak bisa masuk. Untuk putaran berikutnya: '
+    + 'klik Terbitkan lagi, lalu atur jam sesinya.',
+};
+
 function eventCard(ev, mine) {
   const fold = el('details', null, 'card event', { id: 'event-' + ev.id });
   const summary = el('summary');
   summary.append(el('strong', ev.name), el('span', mine.length + ' sesi', 'count'),
-    el('span', ev.status, 'pill ' + ev.status));
+    el('span', statusNames[ev.status], 'pill ' + ev.status));
   const card = el('div', null, 'pad');
   fold.append(summary, card);
   card.appendChild(el('p', [ev.host, ev.organizer, '/lomba/' + ev.slug + '/'].filter(Boolean).join(' · '), 'sub'));
@@ -876,22 +893,31 @@ function eventCard(ev, mine) {
   const a3 = el('a', 'papan panitia', null, { href: `${ev.slug}/live.html?dari=skeddo&papan=panitia`, target: '_blank', rel: 'noopener' });
   links.append(a1, a2, a3);
   const msg = el('div', null, 'msg');
-  const status = el('div', null, 'row status');
-  status.appendChild(el('b', 'Status'));
+  // Status = satu langkah yang menyala, dua lainnya abu-abu (bukan tombol).
+  // Di bawahnya hanya tindakan yang masuk akal dari status itu.
+  const status = el('div', null, 'status');
+  const steps = el('ol', null, 'steps');
   for (const s of ['draft', 'published', 'closed']) {
-    const b = btn(s === 'draft' ? 'Draft' : s === 'published' ? 'Published' : 'Closed',
-      'ghost', async () => {
-        try {
-          await rpc('lomba_admin_set_event_status', { p_event: ev.id, p_status: s });
-          say(msg, `Status → ${s}, ${stamp()}`, true);
-          await loadAll();
-        } catch (e) { say(msg, errText(e), false); }
-      });
-    b.setAttribute('aria-pressed', String(s === ev.status));
-    status.appendChild(b);
+    const li = el('li', statusNames[s], s === ev.status ? 'pill ' + s : null);
+    if (s === ev.status) li.setAttribute('aria-current', 'step');
+    steps.appendChild(li);
   }
+  const top = el('div', null, 'row');
+  top.append(el('b', 'Status'), steps, links);
+  const change = (label, cls, to, confirm) => (confirm ? armed : btn)(label, cls, async () => {
+    try {
+      await rpc('lomba_admin_set_event_status', { p_event: ev.id, p_status: to });
+      say(msg, `Status → ${statusNames[to]}, ${stamp()}`, true);
+      await loadAll();
+    } catch (e) { say(msg, errText(e), false); }
+  });
+  const acts = el('div', null, 'row');
+  if (ev.status !== 'published') acts.appendChild(
+    change(ev.status === 'draft' ? 'Terbitkan' : 'Terbitkan lagi', 'gold', 'published', false));
+  if (ev.status === 'published') acts.appendChild(change('Tutup event', 'ghost', 'closed', true));
+  if (ev.status !== 'draft') acts.appendChild(change('Sembunyikan (jadi draft)', 'ghost', 'draft', true));
+  status.append(top, el('p', statusHelp[ev.status], 'sub'), acts);
   card.append(status, msg);
-  status.appendChild(links);
   const settings = el('details', null, 'settings');
   settings.appendChild(el('summary', 'Seri, edisi dan bendera'));
   card.appendChild(settings);
@@ -972,7 +998,7 @@ function eventCard(ev, mine) {
 
   card.appendChild(el('h3', 'Sesi'));
 
-  if (!mine.length) card.appendChild(el('p', 'Belum ada batch. Salin dari batch event lain, atau buat lewat lomba_seed.sql.', 'sub'));
+  if (!mine.length) card.appendChild(el('p', 'Belum ada sesi. Sesi pertama dan soalnya dibuat oleh pengembang (lomba_seed.sql); sesudah itu bisa disalin di sini.', 'sub'));
   for (const b of mine) card.appendChild(batchCard(b));
   skeddo.appendChild(skeddoLinksSection(ev, mine));
   card.appendChild(skeddo);
@@ -1011,7 +1037,7 @@ function wrapSection(ev, batches) {
     'Hasil lengkap (CSV, dengan nama) terunduh otomatis — simpan untuk penyelenggara.',
     'Riwayat menyimpan per sesi & kelas: jumlah peserta + juara 1–3 (nomor + sekolah, TANPA nama), tabel medali sekolah, sponsor.',
     'Latihan: entri pindah ke arsip staf → papan kosong untuk putaran berikutnya. Entri lomba resmi tidak pernah dipindah.',
-    'Event menjadi Closed. Putaran latihan berikutnya: klik Published lagi, lalu "Pakai jam Skeddo" di batch-nya.',
+    'Event menjadi Ditutup. Putaran latihan berikutnya: klik Terbitkan lagi, lalu "Pakai jam Skeddo" di batch-nya.',
   ]) ul.appendChild(el('li', t));
   box.appendChild(ul);
 
@@ -1038,8 +1064,8 @@ function wrapSection(ev, batches) {
       const r = await rpc('lomba_admin_wrap_up', { p_event: ev.id, p_public: cb.checked });
       if (rows.length) downloadCsv(`hasil-${ev.slug}-${today()}.csv`, csvText(RESULT_COLS, rows));
       say(msg, r.history_id
-        ? `Selesai ${stamp()}: ${r.peserta} peserta tersimpan di Riwayat (${r.kind}${cb.checked ? ', publik' : ', staf saja'}); ${r.scored} dinilai otomatis; ${r.archived} entri latihan diarsipkan. Event → Closed.`
-        : `Selesai ${stamp()}: belum ada peserta, jadi tidak ada yang disimpan ke Riwayat. Event → Closed.`, true);
+        ? `Selesai ${stamp()}: ${r.peserta} peserta tersimpan di Riwayat (${r.kind}${cb.checked ? ', publik' : ', staf saja'}); ${r.scored} dinilai otomatis; ${r.archived} entri latihan diarsipkan. Event → Ditutup.`
+        : `Selesai ${stamp()}: belum ada peserta, jadi tidak ada yang disimpan ke Riwayat. Event → Ditutup.`, true);
       await loadAll();
     } catch (e) {
       say(msg, errText(e) === 'official_not_ended' ? 'Sesi resmi belum selesai — tunggu jam Selesai-nya.' : errText(e), false);
@@ -1296,6 +1322,7 @@ function batchCard(b) {
   const editor = el('div', null, 'editor hidden');
   const peserta = el('div', null, 'editor hidden');
   const roster = el('div', null, 'editor hidden');
+  const copyBox = el('div', null, 'editor hidden');
 
   // One panel at a time: "Daftar & kartu PIN" (before the day — who may join)
   // and "Pantau peserta" (on the day — who has joined) looked alike when both
@@ -1319,6 +1346,7 @@ function batchCard(b) {
   panelButton(`Pantau peserta (${b.entries})`, peserta, () => fillEntries(peserta, b, msg));
   const rosterButton = panelButton('Daftar & kartu PIN', roster, () => fillRoster(roster, b, msg));
   panelButton('Ubah', editor, () => { if (!editor.childElementCount) fillEditor(editor, b, msg); });
+  panelButton('Salin sesi', copyBox, () => { if (!copyBox.childElementCount) fillCopy(copyBox, b, msg); });
   day.appendChild(armed('Buka sekarang (+5 mnt)', 'gold', async () => {
     try {
       const r = await rpc('lomba_admin_open_now', { p_batch: b.id, p_delay_sec: 300 });
@@ -1335,7 +1363,7 @@ function batchCard(b) {
       await loadAll();
     } catch (e) { say(msg, errText(e), false); }
   }));
-  day.appendChild(armed('Tutup batch', 'warn', async () => {
+  day.appendChild(armed('Tutup sesi', 'warn', async () => {
     try {
       const n = await rpc('lomba_admin_close_batch', { p_batch: b.id });
       say(msg, `${n} peserta yang belum selesai dinilai dari jawaban tersimpan, ${stamp()}`, true);
@@ -1350,7 +1378,7 @@ function batchCard(b) {
       say(msg, `${rows?.length ?? 0} baris, ${stamp()}`, true);
     } catch (e) { say(msg, errText(e), false); }
   }));
-  card.append(actions, msg, editor, peserta, roster, day);
+  card.append(actions, msg, editor, peserta, roster, day, copyBox);
   // After "Simpan daftar" the page reloads; reopen the list so the new PINs
   // (step 3) are the first thing staff see.
   if (S.reopen?.batch === b.id && S.reopen.panel === 'roster') {
@@ -1453,18 +1481,38 @@ function fillEditor(editor, b, msg) {
       await loadAll();
     } catch (e) { say(msg, errText(e), false); }
   }));
-  const cloneCode = el('input', null, null, { 'aria-label': 'Kode batch baru', placeholder: 'kode batch baru, mis. LATIHAN-2' });
-  cloneCode.style.maxWidth = '240px';
-  row.appendChild(cloneCode);
-  row.appendChild(btn('Salin batch', 'ghost', async () => {
+  editor.appendChild(row);
+  editor.appendChild(el('p', 'Soal (papers) tidak bisa diubah dari sini — dibuat dengan tool/make_paper.dart dan lomba_seed.sql.', 'sub'));
+}
+
+/** Sesi baru dengan soal dan pengaturan yang sama, di event yang sama. */
+function fillCopy(box, b, msg) {
+  box.replaceChildren(panelHead('Salin sesi',
+    `Membuat sesi baru di event ini dengan soal dan pengaturan yang sama seperti ${b.code}.`));
+  const ul = el('ul', null, 'sub');
+  ul.style.paddingLeft = '18px';
+  for (const t of [
+    'Yang ikut: soal, kelas, lama pengerjaan, cara nilai.',
+    'Yang tidak ikut: peserta, daftar nomor & PIN, hasil.',
+    'Jamnya: Sabtu berikutnya 09.30–11.00 WIB. Ubah lewat tombol Ubah di sesi baru.',
+    'Periksa pilihan Akses di sesi baru sebelum dipakai.',
+  ]) ul.appendChild(el('li', t));
+  box.appendChild(ul);
+  const row = el('div', null, 'row');
+  const code = field(row, 'Kode sesi baru', el('input', null, null, { placeholder: 'mis. LATIHAN-2' }));
+  row.appendChild(btn('Buat salinan', 'gold', async () => {
+    const kode = code.value.trim().toUpperCase();
+    if (!kode) return say(msg, 'Isi kode sesi baru dulu.', false);
+    if (S.batches.some(o => String(o.code).toUpperCase() === kode)) {
+      return say(msg, `Kode ${kode} sudah dipakai. Pilih kode lain.`, false);
+    }
     try {
-      await rpc('lomba_admin_clone_batch', { p_from: b.id, p_code: cloneCode.value, p_label: null });
-      say(msg, `Batch ${cloneCode.value.toUpperCase()} dibuat (Sabtu depan 09:30–11:00 WIB, soal sama), ${stamp()}`, true);
+      await rpc('lomba_admin_clone_batch', { p_from: b.id, p_code: kode, p_label: null });
+      say(msg, `Sesi ${kode} dibuat (Sabtu berikutnya 09.30–11.00 WIB), ${stamp()}`, true);
       await loadAll();
     } catch (e) { say(msg, errText(e), false); }
   }));
-  editor.appendChild(row);
-  editor.appendChild(el('p', 'Soal (papers) tidak bisa diubah dari sini — dibuat dengan tool/make_paper.dart dan lomba_seed.sql.', 'sub'));
+  box.appendChild(row);
 }
 
 async function fillEntries(box, b, msg) {
