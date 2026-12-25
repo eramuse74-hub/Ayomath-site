@@ -7,7 +7,7 @@
 <title>Admin Lomba — AyoMath</title>
 <!--
   ============================================================================
-  Halaman staf lomba (docs/LOMBA_ADMIN.md). Menggantikan SEMUA tindakan yang
+  Halaman staf lomba (docs/lomba/LOMBA_ADMIN.md). Menggantikan SEMUA tindakan yang
   dulu lewat SQL editor Supabase: jadwal batch, status event, buka/tutup
   batch, lepas/hapus peserta, daftar peserta, unduh hasil.
 
@@ -25,7 +25,7 @@
   Satu halaman untuk semua event (bukan per slug). Tidak ada yang perlu
   diubah untuk event baru.
 
-  AKSES (2026-10-21, docs/LOMBA_ACCESS.md): tiap batch punya pintu masuk —
+  AKSES (2026-10-21, docs/lomba/LOMBA_ACCESS.md): tiap batch punya pintu masuk —
   open (uji staf), skeddo (latihan: tautan Join Skeddo membawa &k=kunci),
   tiket (resmi: nomor + PIN 4 angka dari daftar peserta). Daftar peserta
   memuat kelas + PIN; tombol "Kartu" mencetak kartu A4 tanpa nama, "CSV"
@@ -968,7 +968,7 @@ function eventCard(ev, mine) {
     skeddo.appendChild(sug);
   }
 
-  // Seri + edisi (docs/LOMBA_SHOW.md §6): "IOA Math Competition" / "Lombok
+  // Seri + edisi (docs/lomba/LOMBA_SHOW.md §6): "IOA Math Competition" / "Lombok
   // Bangkit" tampil dua baris sama besar di aplikasi, kartu, dan arena.
   // Warna aksen = warna baris edisi. Kosong = halaman memakai nama event.
   const meta = el('div', null, 'grid3');
@@ -977,7 +977,7 @@ function eventCard(ev, mine) {
   const fSeries = field(meta, 'Seri (baris 1)', el('input', null, null, { value: ev.series ?? '', placeholder: 'IOA Math Competition' }));
   const fEdition = field(meta, 'Edisi (baris 2, nama daerah)', el('input', null, null, { value: ev.edition ?? '', placeholder: 'Lombok Bangkit' }));
   const fAccent = field(meta, 'Warna aksen edisi', el('input', null, null, { type: 'color', value: /^#[0-9a-f]{6}$/i.test(theme.accent ?? '') ? theme.accent : '#f2c14e' }));
-  // Bendera di kepala arena + upacara (docs/LOMBA_SHOW.md). Bawaan Indonesia;
+  // Bendera di kepala arena + upacara (docs/lomba/LOMBA_SHOW.md). Bawaan Indonesia;
   // event lain boleh memakai gambar bendera sendiri (URL https, mis. unggahan
   // ke bucket sponsor) atau tanpa bendera.
   const flagNow = theme.flag === undefined ? 'ID' : theme.flag;
@@ -1086,7 +1086,7 @@ function copySection(ev, mine) {
   return box;
 }
 
-// ── Akhiri & Riwayat (supabase/lomba_history.sql, docs/LOMBA_ADMIN.md §8) ───
+// ── Akhiri & Riwayat (supabase/lomba_history.sql, docs/lomba/LOMBA_ADMIN.md §8) ───
 
 const RESULT_COLS = ['batch', 'latihan', 'kelas', 'rank', 'nomor', 'nama', 'sekolah',
                      'score', 'points', 'max_points', 'time_ms', 'done'];
@@ -1193,7 +1193,7 @@ function wrapSection(ev, batches) {
   return box;
 }
 
-// Tautan siap-salin untuk form event Skeddo (docs/SKEDDO_EVENT_LATIHAN.md).
+// Tautan siap-salin untuk form event Skeddo (docs/lomba/SKEDDO_EVENT_LATIHAN.md).
 // Skeddo tidak membuat tautan apa pun — admin menyalin dari sini lalu menempel
 // di kolom "Online meeting link" dan "Live stream link" saat membuat event.
 // ?dari=skeddo sudah termasuk, supaya tombol Join/Watch di Skeddo langsung
@@ -1524,7 +1524,7 @@ function fillEditor(editor, b, msg) {
   const fDur = field(g, 'Batas per peserta (detik, kosong = dari soal)', el('input', null, null, { type: 'number', min: 60, max: 7200, value: b.duration_sec ?? '' }));
   const fSpq = field(g, 'Detik per soal', el('input', null, null, { type: 'number', min: 10, max: 600, value: b.sec_per_question }));
   const fBoard = field(g, 'Papan langsung', select([['full', 'full — skor & peringkat tampil'], ['progress', 'progress — bar saja, tanpa ✓/✗'], ['hidden', 'hidden — disembunyikan']], b.live_board));
-  // AKSES (docs/LOMBA_ACCESS.md §3). tiket butuh daftar peserta dengan kelas.
+  // AKSES (docs/lomba/LOMBA_ACCESS.md §3). tiket butuh daftar peserta dengan kelas.
   const fAccess = field(g, 'Pintu masuk', select([
     ['open', 'open — tanpa kunci (uji staf saja)'],
     ['skeddo', 'skeddo — lewat tautan Join Skeddo (+ kunci bila dikunci)'],

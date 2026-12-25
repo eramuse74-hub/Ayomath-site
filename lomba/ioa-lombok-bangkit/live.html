@@ -7,7 +7,7 @@
 <title>Papan Langsung — Lomba AyoMath</title>
 <meta name="description" content="Papan skor langsung lomba matematika AyoMath: soal yang sedang dikerjakan dan hasil peserta secara real-time.">
 <script>
-/* Papan lama → ARENA baru (2026-10-21, docs/LOMBA_SHOW.md). Tombol Watch di
+/* Papan lama → ARENA baru (2026-10-21, docs/lomba/LOMBA_SHOW.md). Tombol Watch di
    event Skeddo yang sudah ada masih menunjuk ke halaman ini; tanpa
    pengalihan, penonton melihat desain lama. Semua parameter dibawa (mis.
    ?batch=); dari=skeddo menjadi embed=1 (tata letak HP, tanpa tombol
@@ -23,7 +23,7 @@
 })();
 </script>
 <script>
-/* Gerbang Skeddo (docs/LOMBA.md §8): papan ini dibuka lewat tombol Watch di
+/* Gerbang Skeddo (docs/lomba/LOMBA.md §8): papan ini dibuka lewat tombol Watch di
    event Skeddo, yang membawa ?dari=skeddo. Tanpa tanda itu halaman tidak 404
    — pengunjung melihat layar "gabung melalui Skeddo" (.sk-gate di bawah). */
 if (new URLSearchParams(location.search).get('dari') !== 'skeddo')
@@ -31,7 +31,7 @@ if (new URLSearchParams(location.search).get('dari') !== 'skeddo')
 </script>
 <!--
   ============================================================================
-  Papan proyektor + penonton jarak jauh (docs/LOMBA.md §7).
+  Papan proyektor + penonton jarak jauh (docs/lomba/LOMBA.md §7).
 
   Tiga hal, satu layar:
     1. Jam sesi     — sesi apa yang berjalan, sisa waktunya berapa.
